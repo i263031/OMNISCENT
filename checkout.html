@@ -38,14 +38,21 @@
                     <span class="dropdown-arrow">&#9662;</span>
                 </a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="shop.html?search=Men" class="nav-link">Men</a>
+                <a href="shop.html?category=men" class="nav-link">Men</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="shop.html?search=Women" class="nav-link">Women</a>
+                <a href="shop.html?category=women" class="nav-link">Women</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="shop.html?search=Unisex" class="nav-link">Unisex</a>
+                <a href="shop.html?category=unisex" class="nav-link">Unisex</a>
             </nav>
 
             <!-- Right Actions (Search & Shopping Bag with Counter) -->
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="Pages/09.  gift-sets.html" class="nav-link">Gift Sets</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="Pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right Actions (Search, Wishlist, Account & Shopping Bag with Counter) -->
             <div class="nav-right">
                 <span class="nav-divider-light" aria-hidden="true">|</span>
 
@@ -56,6 +63,22 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                 </button>
+
+                <!-- Shopping Bag / Cart Button -->
+                <!-- Wishlist Link -->
+                <a href="Pages/wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path>
+                    </svg>
+                </a>
+
+                <!-- My Account Link -->
+                <a href="Pages/account.html" class="nav-action-btn" aria-label="My Account">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
 
                 <!-- Shopping Bag / Cart Button -->
                 <a href="checkout.html" class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping Bag & Checkout">
@@ -80,6 +103,13 @@
         <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
             <a href="index.html" class="mobile-nav-link">&larr; Back to Home</a>
             <a href="shop.html" class="mobile-nav-link">Shop All</a>
+            <a href="shop.html?category=men" class="mobile-nav-link">Men</a>
+            <a href="shop.html?category=women" class="mobile-nav-link">Women</a>
+            <a href="shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
+            <a href="Pages/09.  gift-sets.html" class="mobile-nav-link">Gift Sets</a>
+            <a href="Pages/wishlist.html" class="mobile-nav-link">Wishlist</a>
+            <a href="Pages/account.html" class="mobile-nav-link">My Account</a>
+            <a href="Pages/contact.html" class="mobile-nav-link">Contact Us</a>
             <a href="checkout.html" class="mobile-nav-link active">Checkout</a>
         </div>
     </header>
@@ -364,6 +394,7 @@
                                                 <span class="payment-pill-tag instant">Instant</span>
                                             </div>
 
+                                            <!-- Online Payment Sub-Options -->
                                             <!-- Online Payment Sub-Options (Shown when Online Payment is selected) -->
                                             <div class="payment-option-details online-panel" id="onlinePaymentPanel" style="display: none;">
                                                 <div class="online-subtabs" role="tablist" aria-label="Online payment channels">
@@ -507,11 +538,6 @@
                                 <span class="summary-badge" id="summaryItemBadge">0 Items</span>
                             </div>
 
-                            <div class="preview-bag-notice" id="previewBagNotice" style="display: none;">
-                                <span>Curated sample bag loaded for checkout preview.</span>
-                                <a href="shop.html">Add from Shop</a>
-                            </div>
-
                             <!-- Bag Items List -->
                             <div class="summary-items-list" id="summaryItemsList"></div>
 
@@ -520,7 +546,6 @@
                                 <p>Your fragrance bag is currently empty.</p>
                                 <div class="summary-empty-actions">
                                     <a href="shop.html" class="btn-secondary">Browse Collection</a>
-                                    <button type="button" class="btn-restore-bag" id="restoreSampleBagBtn">Load Sample Bag</button>
                                 </div>
                             </div>
 
@@ -683,6 +708,20 @@
                     <a href="index.html" class="footer-link">Home</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
                     <a href="shop.html" class="footer-link">Shop All</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="shop.html?category=men" class="footer-link">Men</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="shop.html?category=women" class="footer-link">Women</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="shop.html?category=unisex" class="footer-link">Unisex</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="Pages/09.  gift-sets.html" class="footer-link">Gift Sets</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="Pages/wishlist.html" class="footer-link">Wishlist</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="Pages/account.html" class="footer-link">My Account</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="Pages/contact.html" class="footer-link">Contact</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
                     <a href="checkout.html" class="footer-link active">Checkout</a>
                 </nav>
