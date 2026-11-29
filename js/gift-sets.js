@@ -69,6 +69,21 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const product = btn.dataset.product || 'Item';
 
+            // Add complete gift product to cart storage and sync badge
+            if (typeof window.omniscentAddToCart === 'function') {
+                const price = parseFloat(btn.dataset.price) || 650;
+                const prodId = 'gift-' + product.toLowerCase().replace(/[^a-z0-9]/g, '-');
+                window.omniscentAddToCart({
+                    productId: prodId,
+                    name: product,
+                    brand: 'OMNISCENT',
+                    img: 'hero-perfume-hq.png',
+                    size: 'Curated Set',
+                    price: price,
+                    qty: 1
+                });
+            }
+
             // Try to reuse homepage toast if present
             const toastEl = document.getElementById('cartToast');
             const toastName = document.getElementById('toastProductName');
