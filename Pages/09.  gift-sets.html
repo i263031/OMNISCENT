@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Sets &amp; Discovery Kits &mdash; OMNISCENT</title>
+
+    <!-- Meta tags for SEO & Theme (Matches 01. homepage.html & 02. shop.html) -->
+    <meta name="description" content="Discover the Art of Gifting with OMNISCENT luxury fragrance gift sets and curated discovery kits.">
+    <meta name="theme-color" content="#F6ECE5">
+
+    <!-- Google Fonts Preconnect & Stylesheets (Matches existing pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Shared & Page Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/gift-sets.css">
+</head>
+<body>
+
+    <!-- =======================================================================
+         1. SITE HEADER / NAVIGATION BAR (Consistent with 01. homepage & 02. shop)
+         ======================================================================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-container">
+
+            <!-- Brand Logo & Name -->
+            <a href="../index.html" class="brand-logo" aria-label="Omniscent Homepage">
+                <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <svg class="brand-icon brand-icon-fallback" viewBox="0 0 64 64" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="omniscentRose" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#D9918F"/>
+                            <stop offset="55%" stop-color="#C77A73"/>
+                            <stop offset="100%" stop-color="#8C4343"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="36" r="18" fill="none" stroke="url(#omniscentRose)" stroke-width="2.5"/>
+                    <rect x="26" y="14" width="12" height="5" rx="2" fill="url(#omniscentRose)"/>
+                    <rect x="29" y="19" width="6" height="4" fill="#8C4343"/>
+                    <path d="M20 35c2-6 8-10 14-8 4 1 6 5 4 9-2 3-7 3-8 7 4 0 8-2 11-6" fill="none" stroke="url(#omniscentRose)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="44" cy="49" r="3.5" fill="#C77A73"/>
+                </svg>
+                <span class="brand-name">OMNISCENT</span>
+            </a>
+
+            <!-- Central Navigation -->
+            <nav class="nav-center" aria-label="Main Navigation">
+                <a href="../shop.html" class="nav-pill">
+                    <span>Shop All</span>
+                    <span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+                </a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="../shop.html?category=men" class="nav-link">Men</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="../shop.html?category=women" class="nav-link">Women</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="../shop.html?category=unisex" class="nav-link">Unisex</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="09.  gift-sets.html" class="nav-link active" aria-current="page">Gift Sets</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Right Actions (Search, Wishlist, Account & Shopping Bag with Counter) -->
+            <div class="nav-right">
+                <span class="nav-divider-light" aria-hidden="true">|</span>
+
+                <!-- Search Button -->
+                <button class="nav-action-btn search-btn" id="searchBtn" type="button" aria-label="Search Fragrances">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <!-- Wishlist Link -->
+                <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path>
+                    </svg>
+                </a>
+
+                <!-- My Account Link -->
+                <a href="account.html" class="nav-action-btn" aria-label="My Account">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+                    </svg>
+                </a>
+
+                <!-- Shopping Bag / Cart Button -->
+                <a href="../checkout.html" class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping Bag">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <!-- Mobile Menu Hamburger Toggle -->
+                <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
+            <a href="../index.html" class="mobile-nav-link">Home</a>
+            <a href="../shop.html" class="mobile-nav-link">Shop All</a>
+            <a href="../shop.html?category=men" class="mobile-nav-link">Men</a>
+            <a href="../shop.html?category=women" class="mobile-nav-link">Women</a>
+            <a href="../shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
+            <a href="09.  gift-sets.html" class="mobile-nav-link active" aria-current="page">Gift Sets</a>
+            <a href="wishlist.html" class="mobile-nav-link">Wishlist</a>
+            <a href="account.html" class="mobile-nav-link">My Account</a>
+            <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            <a href="../checkout.html" class="mobile-nav-link">Checkout</a>
+        </div>
+    </header>
+
+    <!-- =======================================================================
+         2. MAIN CONTENT AREA — HERO SECTION ONLY
+         ======================================================================= -->
+    <main>
+        <section class="hero-section gift-hero-section" id="gift-sets-hero" aria-labelledby="giftHeroTitle">
+            <div class="gift-hero-wrap">
+
+                <!-- Left Column: Tagline, Heading, Description & Explore Collection CTA -->
+                <div class="hero-content">
+                    <div class="hero-tagline">
+                        <span>GIFT SETS &amp; DISCOVERY KITS</span>
+                        <span class="tagline-line" aria-hidden="true"></span>
+                    </div>
+
+                    <h1 class="hero-title" id="giftHeroTitle">
+                        Discover the Art of<br>
+                        <span class="accent-italic">Gifting</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Curated luxury fragrance boxes and discovery kits crafted to make every gesture unforgettable.
+                    </p>
+
+                    <a href="#exclusive-collection" class="btn-primary" id="exploreCollectionBtn">
+                        <span>Explore Collection</span>
+                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Right Column: Gift-Box Visual Area -->
+                <div class="gift-hero-visual">
+                    <div class="gift-box-placeholder">
+                        <img src="../images/gift-hero-boxes.jpg" alt="Curated OMNISCENT luxury fragrance gift boxes with satin ribbons" class="gift-hero-img">
+
+                        <!-- Signature 4-Point Sparkle Accent (Matches 01. homepage.html) -->
+                        <div class="hero-sparkle" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 0C16 8.83656 23.1634 16 32 16C23.1634 16 16 23.1634 16 32C16 23.1634 8.83656 16 0 16C8.83656 16 16 8.83656 16 0Z" fill="#FFFDF8"/>
+                                <circle cx="16" cy="16" r="3.5" fill="#FFE5DC"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =======================================================================
+             2. EXCLUSIVE COLLECTION SECTION
+             ======================================================================= -->
+        <section class="exclusive-collection-section" id="exclusive-collection">
+            <div class="container">
+
+                <!-- Section Header -->
+                <div class="section-header">
+                    <p class="section-tagline">
+                        <span class="tagline-line" aria-hidden="true"></span>
+                        <span class="tagline-text">CURATED FOR YOU</span>
+                        <span class="tagline-line" aria-hidden="true"></span>
+                    </p>
+                    <h2 class="section-title">Our Exclusive <em class="accent-italic">Collection</em></h2>
+                    <p class="section-subtitle">Thoughtfully curated gift sets for every occasion — wrapped in luxury, gifted with love.</p>
+                </div>
+
+                <!-- Product Cards Grid -->
+                <div class="gift-cards-grid">
+
+                    <!-- Card 1: Signature Box -->
+                    <article class="gift-card">
+                        <div class="gift-card-visual">
+                            <img src="../images/gift-signature-box.jpg" alt="Signature Box Luxury Perfume Gift Set" class="gift-card-img" loading="lazy">
+                        </div>
+                        <div class="gift-card-body">
+                            <span class="gift-card-tag">Signature</span>
+                            <h3 class="gift-card-name">Signature Box</h3>
+                            <p class="gift-card-desc">One curated fragrance with satin wrap and hand-tied bow — the perfect first impression.</p>
+                            <div class="gift-card-footer">
+                                <span class="gift-card-price">Rs 650</span>
+                                <button class="btn-add-bag" data-id="gift-signature-box" data-product="Signature Box" data-price="650" data-img="gift-signature-box.jpg" aria-label="Add Signature Box to bag">
+                                    Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Discovery Kit -->
+                    <article class="gift-card gift-card--featured">
+                        <div class="gift-card-badge">Best Seller</div>
+                        <div class="gift-card-visual">
+                            <img src="../images/gift-discovery-kit.jpg" alt="Discovery Kit Three-Vial Fragrance Set" class="gift-card-img" loading="lazy">
+                        </div>
+                        <div class="gift-card-body">
+                            <span class="gift-card-tag">Discovery</span>
+                            <h3 class="gift-card-name">Discovery Kit</h3>
+                            <p class="gift-card-desc">Three curated mini vials to explore our signature scent families — ideal for the curious nose.</p>
+                            <div class="gift-card-footer">
+                                <span class="gift-card-price">Rs 850</span>
+                                <button class="btn-add-bag" data-id="gift-discovery-kit" data-product="Discovery Kit" data-price="850" data-img="gift-discovery-kit.jpg" aria-label="Add Discovery Kit to bag">
+                                    Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Luxury Collection -->
+                    <article class="gift-card">
+                        <div class="gift-card-visual">
+                            <img src="../images/gift-luxury-collection.jpg" alt="Luxury Collection Dual Fragrance Keepsake Box" class="gift-card-img" loading="lazy">
+                        </div>
+                        <div class="gift-card-body">
+                            <span class="gift-card-tag">Luxury</span>
+                            <h3 class="gift-card-name">Luxury Collection</h3>
+                            <p class="gift-card-desc">Two full-sized signature fragrances in a keepsake gift box — an unforgettable indulgence.</p>
+                            <div class="gift-card-footer">
+                                <span class="gift-card-price">Rs 1,000</span>
+                                <button class="btn-add-bag" data-id="gift-luxury-collection" data-product="Luxury Collection" data-price="1000" data-img="gift-luxury-collection.jpg" aria-label="Add Luxury Collection to bag">
+                                    Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div><!-- /.gift-cards-grid -->
+
+            </div><!-- /.container -->
+        </section>
+
+
+        <!-- =======================================================================
+             3. NEWSLETTER SECTION — "Stay in the Loop" (matches homepage)
+             ======================================================================= -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-inner">
+
+                    <div class="newsletter-headings">
+                        <h2 class="newsletter-title">Stay in the Loop</h2>
+                        <p class="newsletter-subtitle">Get exclusive offers and new arrivals.</p>
+                    </div>
+
+                    <!-- Subscription Form -->
+                    <div class="newsletter-form-col">
+                        <form class="newsletter-form" id="newsletterForm" novalidate>
+                            <input type="email" class="newsletter-input" id="newsletterEmail"
+                                   placeholder="Enter your email address"
+                                   required aria-label="Email address for newsletter">
+                            <button type="submit" class="btn-subscribe">
+                                <span>Subscribe</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </form>
+                        <div class="newsletter-feedback" id="newsletterFeedback" role="status"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =======================================================================
+         4. SITE FOOTER (matches homepage footer)
+         ======================================================================= -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+                <!-- Logo & Brand -->
+                <a href="../index.html" class="brand-logo" aria-label="Omniscent Homepage">
+                    <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon"
+                         onerror="this.style.display='none'">
+                    <span class="brand-name">OMNISCENT</span>
+                </a>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-nav" aria-label="Footer Navigation">
+                    <a href="../index.html" class="footer-link">Home</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="../shop.html" class="footer-link">Shop All</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="../shop.html?category=men" class="footer-link">Men</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="../shop.html?category=women" class="footer-link">Women</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="../shop.html?category=unisex" class="footer-link">Unisex</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="09.  gift-sets.html" class="footer-link active">Gift Sets</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="wishlist.html" class="footer-link">Wishlist</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="account.html" class="footer-link">My Account</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="../checkout.html" class="footer-link">Checkout</a>
+                </nav>
+
+                <!-- Social Media Icons -->
+                <div class="footer-socials-group">
+                    <span class="footer-social-vdivider" aria-hidden="true"></span>
+                    <div class="social-icons-wrap">
+                        <!-- Instagram -->
+                        <a href="https://instagram.com" class="social-icon-link" aria-label="Instagram" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://tiktok.com" class="social-icon-link" aria-label="TikTok" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/></svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://facebook.com" class="social-icon-link" aria-label="Facebook" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://youtube.com" class="social-icon-link" aria-label="YouTube" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div><!-- /.footer-top -->
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-line">
+                    <span class="footer-line" aria-hidden="true"></span>
+                    <p class="copyright-text">&copy; 2025 Omniscent. All rights reserved.</p>
+                    <span class="footer-line" aria-hidden="true"></span>
+                </div>
+            </div>
+
+        </div><!-- /.container -->
+    </footer>
+
+
+    <!-- Luxury Search Modal Overlay -->
+    <div class="search-modal" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+        <div class="search-modal-backdrop" id="searchBackdrop"></div>
+        <div class="search-modal-box">
+            <div class="search-box-header">
+                <h3 class="search-modal-title" id="searchModalTitle">Search Fragrances</h3>
+                <button class="search-close-btn" id="searchCloseBtn" aria-label="Close Search Overlay">&times;</button>
+            </div>
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="search-field" id="searchField" placeholder="Search by name, scent family, or brand..." autocomplete="off">
+            </div>
+            <div class="search-quick-tags">
+                <span class="quick-label">Trending Notes:</span>
+                <button class="quick-tag" data-query="Rose">Rose</button>
+                <button class="quick-tag" data-query="Woody">Woody</button>
+                <button class="quick-tag" data-query="Amber">Amber</button>
+                <button class="quick-tag" data-query="Floral">Floral</button>
+                <button class="quick-tag" data-query="Citrus">Citrus</button>
+                <button class="quick-tag" data-query="Vanilla">Vanilla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury Cart Toast Notification -->
+    <div class="cart-toast" id="cartToast" role="alert" aria-live="polite">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span class="toast-msg">Added <strong id="toastProductName">Gift Set</strong> to your bag!</span>
+        <a href="../checkout.html" class="toast-link">View Bag</a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/script.js"></script>
+    <script src="../js/gift-sets.js"></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Bag &mdash; Your Fragrances | OMNISCENT</title>
+
+    <meta name="description" content="Review the items in your OMNISCENT shopping bag before checkout.">
+    <meta name="theme-color" content="#F6ECE5">
+
+    <!-- Google Fonts (matches all other pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Shared & Page Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+
+    <!-- =======================================================================
+         1. SITE HEADER / NAVIGATION (identical structure to Pages 09 & 10)
+         ======================================================================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-container">
+
+            <!-- Brand Logo & Name -->
+            <a href="01.  homepage.html" class="brand-logo" aria-label="Omniscent Homepage">
+                <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <!-- SVG fallback logo -->
+                <svg class="brand-icon brand-icon-fallback" viewBox="0 0 64 64" aria-hidden="true" style="display:none">
+                    <defs>
+                        <linearGradient id="omniscentRose" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%"   stop-color="#D9918F"/>
+                            <stop offset="55%"  stop-color="#C77A73"/>
+                            <stop offset="100%" stop-color="#8C4343"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="36" r="18" fill="none" stroke="url(#omniscentRose)" stroke-width="2.5"/>
+                    <rect   x="26" y="14" width="12" height="5" rx="2" fill="url(#omniscentRose)"/>
+                    <rect   x="29" y="19" width="6"  height="4" fill="#8C4343"/>
+                    <path d="M20 35c2-6 8-10 14-8 4 1 6 5 4 9-2 3-7 3-8 7 4 0 8-2 11-6"
+                          fill="none" stroke="url(#omniscentRose)" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="44" cy="49" r="3.5" fill="#C77A73"/>
+                </svg>
+                <span class="brand-name">OMNISCENT</span>
+            </a>
+
+            <!-- Central Navigation -->
+            <nav class="nav-center" aria-label="Main Navigation">
+                <a href="02.  shop.html" class="nav-pill">
+                    <span>Shop All</span>
+                    <span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+                </a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="02.  shop.html?category=men"    class="nav-link">Men</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="02.  shop.html?category=women"  class="nav-link">Women</a>
+                <span class="nav-divider" aria-hidden="true">|</span>
+                <a href="02.  shop.html?category=unisex" class="nav-link">Unisex</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="nav-right">
+                <span class="nav-divider-light" aria-hidden="true">|</span>
+
+                <!-- Search -->
+                <button class="nav-action-btn search-btn" id="searchBtn" type="button" aria-label="Search Fragrances">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <!-- Shopping Bag (active / current page) -->
+                <a href="11.  cart.html" class="nav-action-btn cart-btn cart-btn-active" id="cartBtn"
+                   aria-label="Shopping Bag" aria-current="page">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <!-- Mobile Hamburger -->
+                <button class="nav-toggle" id="navToggle" type="button"
+                        aria-label="Toggle Navigation Menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
+            <a href="01.  homepage.html"           class="mobile-nav-link">Home</a>
+            <a href="02.  shop.html"               class="mobile-nav-link">Shop All</a>
+            <a href="02.  shop.html?category=men"    class="mobile-nav-link">Men</a>
+            <a href="02.  shop.html?category=women"  class="mobile-nav-link">Women</a>
+            <a href="02.  shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
+            <a href="10.  about-us.html"           class="mobile-nav-link">About Us</a>
+            <a href="11.  cart.html"               class="mobile-nav-link active" aria-current="page">Shopping Bag</a>
+        </div>
+    </header>
+
+
+    <main id="mainContent">
+
+        <!-- =======================================================================
+             2. PAGE HERO — Breadcrumb + Heading
+             ======================================================================= -->
+        <section class="cart-hero-section" aria-labelledby="cartHeroTitle">
+            <div class="container">
+
+                <!-- Breadcrumb -->
+                <nav class="cart-breadcrumb" aria-label="Breadcrumb">
+                    <a href="01.  homepage.html" class="breadcrumb-link">Home</a>
+                    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                    <span class="breadcrumb-current" aria-current="page">Shopping Bag</span>
+                </nav>
+
+                <div class="cart-hero-heading">
+                    <p class="cart-hero-tagline">
+                        <span class="tagline-line" aria-hidden="true"></span>
+                        <span class="tagline-text">YOUR SELECTION</span>
+                        <span class="tagline-line" aria-hidden="true"></span>
+                    </p>
+                    <h1 class="cart-hero-title" id="cartHeroTitle">
+                        Your Shopping <em class="accent-italic">Bag</em>
+                    </h1>
+                    <p class="cart-hero-subtitle">Your favourite fragrance all in one place.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =======================================================================
+             3. STATUS BANNER (shown/hidden dynamically by cart.js)
+             ======================================================================= -->
+        <div class="cart-status-banner" id="cartStatusBanner" role="status" aria-live="polite" aria-atomic="true"></div>
+
+
+        <!-- =======================================================================
+             4. MAIN CART SECTION — Items + Order Summary
+             ======================================================================= -->
+        <section class="cart-section" id="cartSection">
+            <div class="container">
+                <div class="cart-layout" id="cartLayout">
+
+                    <!-- -----------------------------------------------------------
+                         LEFT COLUMN: Cart Items
+                         ----------------------------------------------------------- -->
+                    <div class="cart-items-col" id="cartItemsCol">
+
+                        <!-- Items count header -->
+                        <div class="cart-items-header" id="cartItemsHeader">
+                            <span class="cart-items-count-label" id="cartItemsCountLabel">0 items</span>
+                        </div>
+                        <hr class="cart-rule" aria-hidden="true">
+
+                        <!-- Items List (populated dynamically by cart.js) -->
+                        <ul class="cart-items-list" id="cartItemsList"
+                            aria-label="Items in your shopping bag">
+                            <!-- Cart item rows rendered here by cart.js -->
+                        </ul>
+
+                        <!-- =======================================================
+                             EMPTY STATE (shown when cart has no items)
+                             ======================================================= -->
+                        <div class="cart-empty-state" id="cartEmptyState" aria-live="polite">
+
+                            <!-- Decorative empty-bag SVG -->
+                            <div class="cart-empty-visual" aria-hidden="true">
+                                <svg viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="emptyBagGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%"   stop-color="#ECCFC6"/>
+                                            <stop offset="100%" stop-color="#D8C7BF"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="10" y="38" width="100" height="82" rx="12"
+                                          fill="url(#emptyBagGrad)" opacity="0.5"
+                                          stroke="#C77A73" stroke-width="1.5"/>
+                                    <path d="M38 38 C38 22 82 22 82 38"
+                                          fill="none" stroke="#C77A73" stroke-width="2"
+                                          stroke-linecap="round" opacity="0.6"/>
+                                    <circle cx="60" cy="80" r="18" fill="none"
+                                            stroke="#C77A73" stroke-width="1.5"
+                                            stroke-dasharray="4 3" opacity="0.4"/>
+                                    <path d="M50 80 L57 88 L72 72"
+                                          fill="none" stroke="#C77A73" stroke-width="2.2"
+                                          stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+                                </svg>
+                            </div>
+
+                            <h2 class="cart-empty-title">Your bag is empty!</h2>
+                            <p class="cart-empty-subtitle">You haven't added anything yet.</p>
+
+                            <a href="02.  shop.html" class="btn-explore-collection">
+                                <span>Explore Collection</span>
+                                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+
+                        <!-- Continue Shopping link (shown with items) -->
+                        <div class="cart-continue-row" id="cartContinueRow" style="display:none">
+                            <a href="02.  shop.html" class="cart-continue-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                     aria-hidden="true" width="15" height="15">
+                                    <line x1="19" y1="12" x2="5" y2="12"/>
+                                    <polyline points="12 19 5 12 12 5"/>
+                                </svg>
+                                Continue Shopping
+                            </a>
+                        </div>
+
+                    </div><!-- /.cart-items-col -->
+
+
+                    <!-- -----------------------------------------------------------
+                         RIGHT COLUMN: Order Summary
+                         ----------------------------------------------------------- -->
+                    <aside class="cart-summary-col" id="cartSummaryCol"
+                           aria-label="Order Summary" style="display:none">
+                        <div class="cart-summary-card">
+
+                            <h2 class="summary-title">Order Summary</h2>
+                            <div class="summary-divider" aria-hidden="true"></div>
+
+                            <!-- Cost breakdown -->
+                            <dl class="summary-breakdown">
+                                <div class="summary-row">
+                                    <dt class="summary-label">Subtotal</dt>
+                                    <dd class="summary-value" id="summarySubtotal">Rs. 0</dd>
+                                </div>
+                                <div class="summary-row">
+                                    <dt class="summary-label">Delivery</dt>
+                                    <dd class="summary-value summary-delivery-note">Calculated at checkout</dd>
+                                </div>
+                            </dl>
+
+                            <div class="summary-total-divider" aria-hidden="true"></div>
+
+                            <!-- Grand total -->
+                            <div class="summary-total-row">
+                                <span class="summary-total-label">Total</span>
+                                <span class="summary-total-value" id="summaryTotal">Rs. 0</span>
+                            </div>
+
+                            <!-- Checkout CTA -->
+                            <button class="btn-checkout" id="checkoutBtn" type="button">
+                                <span>Proceed to Checkout</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                     aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </button>
+
+                            <!-- Trust badges -->
+                            <div class="cart-trust-badges">
+                                <div class="trust-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                    <span>Secure Payment</span>
+                                </div>
+                                <div class="trust-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true">
+                                        <rect x="1" y="3" width="15" height="13" rx="2"/>
+                                        <path d="M16 8h4l3 5v3h-7V8z"/>
+                                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                                    </svg>
+                                    <span>Free Delivery</span>
+                                </div>
+                                <div class="trust-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                                         aria-hidden="true">
+                                        <polyline points="23 4 23 10 17 10"/>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                    </svg>
+                                    <span>Easy Returns</span>
+                                </div>
+                            </div>
+
+                        </div><!-- /.cart-summary-card -->
+                    </aside><!-- /.cart-summary-col -->
+
+                </div><!-- /.cart-layout -->
+            </div><!-- /.container -->
+        </section><!-- /#cartSection -->
+
+
+        <!-- =======================================================================
+             5. ORDER CONFIRMED SCREEN (hidden by default; shown after checkout click)
+             ======================================================================= -->
+        <section class="cart-confirmed-section" id="cartConfirmedSection"
+                 hidden aria-live="polite" aria-labelledby="confirmedTitle">
+            <div class="container">
+                <div class="confirmed-card">
+
+                    <!-- Animated checkmark circle -->
+                    <div class="confirmed-icon" aria-hidden="true">
+                        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="40" r="38" stroke="#C77A73" stroke-width="2.5" fill="#FAF4F0"/>
+                            <polyline points="22,42 35,55 58,28"
+                                      stroke="#C77A73" stroke-width="3.5"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <p class="confirmed-tagline">
+                        <span class="tagline-line" aria-hidden="true"></span>
+                        <span class="tagline-text">ORDER PLACED</span>
+                        <span class="tagline-line" aria-hidden="true"></span>
+                    </p>
+
+                    <h2 class="confirmed-title" id="confirmedTitle">
+                        Thank you for your <em class="accent-italic">order!</em>
+                    </h2>
+                    <p class="confirmed-subtitle">Your order has been placed and is being prepared with care.</p>
+
+                    <!-- Order total display -->
+                    <div class="confirmed-total-wrap">
+                        <span class="confirmed-total-label">Order Total</span>
+                        <span class="confirmed-total-value" id="confirmedTotal">Rs. 0</span>
+                    </div>
+
+                    <!-- Demo disclaimer -->
+                    <p class="confirmed-demo-note">
+                        This is a demonstration checkout &mdash; no real payment has been processed.
+                        In a live environment, a confirmation email would be sent to you.
+                    </p>
+
+                    <!-- CTA -->
+                    <a href="02.  shop.html" class="btn-confirmed-shop">
+                        <span>Continue Shopping</span>
+                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+
+                </div><!-- /.confirmed-card -->
+            </div><!-- /.container -->
+        </section><!-- /#cartConfirmedSection -->
+
+
+        <!-- =======================================================================
+             6. NEWSLETTER SECTION (identical to Page 09 Gift Sets)
+             ======================================================================= -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-inner">
+
+                    <div class="newsletter-headings">
+                        <h2 class="newsletter-title">Stay in the Loop</h2>
+                        <p class="newsletter-subtitle">Get exclusive offers and new arrivals.</p>
+                    </div>
+
+                    <div class="newsletter-form-col">
+                        <form class="newsletter-form" id="newsletterForm" novalidate>
+                            <input type="email" class="newsletter-input" id="newsletterEmail"
+                                   placeholder="Enter your email address"
+                                   required aria-label="Email address for newsletter">
+                            <button type="submit" class="btn-subscribe">
+                                <span>Subscribe</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </form>
+                        <div class="newsletter-feedback" id="newsletterFeedback" role="status"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =======================================================================
+         7. SITE FOOTER (identical structure to Pages 09 & 10)
+         ======================================================================= -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+                <!-- Logo & Brand -->
+                <a href="01.  homepage.html" class="brand-logo" aria-label="Omniscent Homepage">
+                    <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon"
+                         onerror="this.style.display='none'">
+                    <span class="brand-name">OMNISCENT</span>
+                </a>
+
+                <!-- Footer Navigation -->
+                <nav class="footer-nav" aria-label="Footer Navigation">
+                    <a href="02.  shop.html"               class="footer-link">Shop All</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="02.  shop.html?category=men"    class="footer-link">Men</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="02.  shop.html?category=women"  class="footer-link">Women</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="02.  shop.html?category=unisex" class="footer-link">Unisex</a>
+                </nav>
+
+                <!-- Social Media Icons -->
+                <div class="footer-socials-group">
+                    <span class="footer-social-vdivider" aria-hidden="true"></span>
+                    <div class="social-icons-wrap">
+                        <a href="https://instagram.com" class="social-icon-link" aria-label="Instagram" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                        <a href="https://tiktok.com" class="social-icon-link" aria-label="TikTok" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/></svg>
+                        </a>
+                        <a href="https://facebook.com" class="social-icon-link" aria-label="Facebook" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://youtube.com" class="social-icon-link" aria-label="YouTube" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div><!-- /.footer-top -->
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-line">
+                    <span class="footer-line" aria-hidden="true"></span>
+                    <p class="copyright-text">&copy; 2025 Omniscent. All rights reserved.</p>
+                    <span class="footer-line" aria-hidden="true"></span>
+                </div>
+            </div>
+
+        </div><!-- /.container -->
+    </footer>
+
+
+    <!-- Scripts (script.js first for shared utilities, cart.js second for cart logic) -->
+    <script src="../js/script.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>
