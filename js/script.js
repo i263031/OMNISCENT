@@ -56,18 +56,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ==========================================================================
        MODULE 2: SHOPPING CART & NOTIFICATION SYSTEM
-       Handles adding items, persisting count in localStorage, animating cart badge,
-       and displaying luxury toast notification.
+       Handles adding items, persisting bag & count in localStorage, animating
+       cart badge, and displaying luxury toast notification.
        ========================================================================== */
-    let cartItemCount = 0;
-    try {
-        const savedCount = localStorage.getItem('omniscent_cart_count');
-        if (savedCount !== null) {
-            cartItemCount = parseInt(savedCount, 10) || 0;
+    const CART_ITEMS_KEY = 'omniscent_cart_items';
+    const CART_COUNT_KEY = 'omniscent_cart_count';
+
+    const readCartItems = () => {
+        try {
+            const raw = localStorage.getItem(CART_ITEMS_KEY);
+            if (raw === null) return null;
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return null;
         }
-    } catch (e) {
-        // Fallback for sandboxed or private browsing environments
-        cartItemCount = 0;
+    };
+
+    const writeCartItems = (items) => {
+        const totalCount = items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+        cartItemCount = totalCount;
+        try {
+            localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(items));
+            localStorage.setItem(CART_COUNT_KEY, String(totalCount));
+        } catch (e) {}
+
+        if (cartCountElement) {
+            cartCountElement.textContent = totalCount;
+        }
+        return totalCount;
+    };
+
+    let cartItemCount = 0;
+    const storedItems = readCartItems();
+    if (storedItems !== null) {
+        cartItemCount = storedItems.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+    } else {
+        try {
+            const savedCount = localStorage.getItem(CART_COUNT_KEY);
+            if (savedCount !== null) {
+                cartItemCount = parseInt(savedCount, 10) || 0;
+            }
+        } catch (e) {
+            cartItemCount = 0;
+        }
     }
 
     const cartCountElement = document.getElementById('cartCount');
@@ -108,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateCartCount = (qty = 1) => {
         cartItemCount += qty;
         try {
-            localStorage.setItem('omniscent_cart_count', cartItemCount);
+            localStorage.setItem(CART_COUNT_KEY, cartItemCount);
         } catch (e) {}
 
         if (cartCountElement) {
@@ -117,6 +149,49 @@ document.addEventListener('DOMContentLoaded', () => {
             void cartCountElement.offsetWidth; // Reflow for CSS animation restart
             cartCountElement.classList.add('bounce');
         }
+    };
+
+    /**
+     * Add or merge a product item into persistent cart storage
+     * @param {Object} item
+     */
+    const addProductToBag = (item) => {
+        const current = readCartItems() || [];
+        const existingIndex = current.findIndex(
+            entry => entry.name === item.name && entry.size === item.size
+        );
+
+        if (existingIndex >= 0) {
+            current[existingIndex].qty = Math.min(20, (current[existingIndex].qty || 1) + (item.qty || 1));
+        } else {
+            current.push({
+                id: item.id || Date.now(),
+                name: item.name || 'Omniscent Fragrance',
+                brand: item.brand || 'Omniscent',
+                size: item.size || '50ml',
+                price: Number(item.price) || 24999,
+                img: item.img || 'product-signature-rose.png',
+                qty: item.qty || 1
+            });
+        }
+
+        writeCartItems(current);
+        if (cartCountElement) {
+            cartCountElement.classList.remove('bounce');
+            void cartCountElement.offsetWidth;
+            cartCountElement.classList.add('bounce');
+        }
+    };
+
+    const parseNumericPrice = (priceText) => {
+        const digits = String(priceText || '').replace(/[^0-9]/g, '');
+        return parseInt(digits, 10) || 24999;
+    };
+
+    const extractImageFilename = (imgElement) => {
+        const src = imgElement ? (imgElement.getAttribute('src') || '') : '';
+        const parts = src.split('/');
+        return parts[parts.length - 1] || 'product-signature-rose.png';
     };
 
     // Attach event listeners to all Add-to-Cart buttons in grids
@@ -128,7 +203,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 event.preventDefault();
                 event.stopPropagation();
                 const productCard = button.closest('.product-card');
-                const productName = productCard ? (productCard.querySelector('.product-name')?.textContent || 'Perfume') : 'Perfume';
+                const productName = productCard ? (productCard.querySelector('.product-name')?.textContent?.trim() || 'Perfume') : 'Perfume';
+                const productBrand = productCard ? (productCard.querySelector('.product-brand')?.textContent?.trim() || 'Omniscent') : 'Omniscent';
+                const priceAttr = productCard ? productCard.getAttribute('data-price') : null;
+                const priceVal = priceAttr ? parseInt(priceAttr, 10) : parseNumericPrice(productCard?.querySelector('.product-price')?.textContent);
+                const imgName = extractImageFilename(productCard?.querySelector('.product-img'));
 
                 // Visual feedback on button
                 const originalHTML = button.innerHTML;
@@ -146,7 +225,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     button.style.color = '';
                 }, 1200);
 
-                updateCartCount(1);
+                addProductToBag({
+                    id: productCard?.getAttribute('data-id') || productCard?.getAttribute('data-product-id'),
+                    name: productName,
+                    brand: productBrand,
+                    size: '50ml',
+                    price: priceVal,
+                    img: imgName,
+                    qty: 1
+                });
                 showCartToast(productName);
             };
         });
@@ -410,15 +497,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================================================
-       MODULE 7: SHOP ALL CATALOG ENGINE (FILTERING, SEARCH & SORTING)
+       MODULE 7: SHOP ALL CATALOG ENGINE (CATEGORY, FILTERING, SEARCH & SORTING)
        Interactive engine powering shop.html and 02.  shop.html.
-       Displays all luxury fragrances with scent note filtering, live search,
-       and multi-criteria sorting.
+       Displays all luxury fragrances with category tabs (Men/Women/Unisex),
+       scent note filtering, live search, and multi-criteria sorting.
        ========================================================================== */
     const shopGrid = document.getElementById('shopProductsGrid');
 
     if (shopGrid) {
         const productCards = Array.from(shopGrid.querySelectorAll('.product-card'));
+        const categoryTabs = document.querySelectorAll('.cat-tab');
         const scentChips = document.querySelectorAll('.scent-chip');
         const catalogSearchInput = document.getElementById('catalogSearch');
         const clearSearchBtn = document.getElementById('clearSearch');
@@ -429,9 +517,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const emptyResetBtn = document.getElementById('btnEmptyReset');
 
         // Current filter states
+        let selectedCategory = 'all';
         let selectedFamily = 'all';
         let searchQuery = '';
         let sortMode = 'featured';
+
+        const syncActiveCategoryUI = () => {
+            categoryTabs.forEach(tab => {
+                const tabCat = (tab.getAttribute('data-category') || 'all').toLowerCase();
+                tab.classList.toggle('active', tabCat === selectedCategory);
+            });
+
+            // Highlight matching header/footer/mobile category links
+            document.querySelectorAll('.nav-link, .footer-link, .mobile-nav-link').forEach(link => {
+                const href = (link.getAttribute('href') || '').toLowerCase();
+                if (href.includes('category=')) {
+                    const match = href.match(/category=([a-z]+)/);
+                    const linkCat = match ? match[1] : '';
+                    link.classList.toggle('active', linkCat === selectedCategory);
+                } else if (href.endsWith('shop.html') || href.endsWith('02.  shop.html')) {
+                    if (link.classList.contains('nav-pill') || link.classList.contains('footer-link') || link.classList.contains('mobile-nav-link')) {
+                        link.classList.toggle('active', selectedCategory === 'all');
+                    }
+                }
+            });
+        };
 
         /**
          * Core catalog filtering & sorting evaluator
@@ -440,21 +550,26 @@ document.addEventListener('DOMContentLoaded', () => {
             let visibleCount = 0;
 
             productCards.forEach(card => {
+                const cardCategory = (card.getAttribute('data-category') || '').toLowerCase();
                 const cardFamily = (card.getAttribute('data-family') || '').toLowerCase();
                 const cardName = (card.getAttribute('data-name') || '').toLowerCase();
                 const cardBrand = (card.querySelector('.product-brand')?.textContent || '').toLowerCase();
                 const cardNotes = (card.querySelector('.product-notes')?.textContent || '').toLowerCase();
 
-                // 1. Scent Family filter (Floral, Woody, Amber, Fresh, Gourmand)
+                // 1. Category filter (All, Men, Women, Unisex)
+                const matchesCategory = (selectedCategory === 'all') || (cardCategory === selectedCategory);
+
+                // 2. Scent Family filter (Floral, Woody, Amber, Fresh, Gourmand)
                 const matchesFamily = (selectedFamily === 'all') || (cardFamily === selectedFamily);
 
-                // 2. Search query filter
+                // 3. Search query filter
                 const matchesSearch = !searchQuery || 
                     cardName.includes(searchQuery) || 
                     cardBrand.includes(searchQuery) || 
-                    cardNotes.includes(searchQuery);
+                    cardNotes.includes(searchQuery) ||
+                    cardCategory.includes(searchQuery);
 
-                if (matchesFamily && matchesSearch) {
+                if (matchesCategory && matchesFamily && matchesSearch) {
                     card.style.display = 'flex';
                     card.classList.remove('card-hidden');
                     visibleCount++;
@@ -466,7 +581,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update result count readout
             if (countDisplay) {
-                countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> luxury fragrance${visibleCount === 1 ? '' : 's'}`;
+                const catLabel = selectedCategory === 'all'
+                    ? 'luxury'
+                    : `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}'s luxury`;
+                countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> ${catLabel} fragrance${visibleCount === 1 ? '' : 's'}`;
             }
 
             // Handle empty state
@@ -481,7 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Show "Clear All Filters" button if filters are active
-            const hasActiveFilters = (selectedFamily !== 'all') || (searchQuery !== '');
+            const hasActiveFilters = (selectedCategory !== 'all') || (selectedFamily !== 'all') || (searchQuery !== '');
             if (resetFiltersBtn) {
                 resetFiltersBtn.style.display = hasActiveFilters ? 'inline-block' : 'none';
             }
@@ -491,7 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
             }
 
-            // Execute active sorting order on visible cards
+            syncActiveCategoryUI();
             sortCatalogCards();
         };
 
@@ -529,6 +647,28 @@ document.addEventListener('DOMContentLoaded', () => {
             // Re-append in sorted order without re-rendering DOM nodes
             currentCards.forEach(card => shopGrid.appendChild(card));
         };
+
+        // Category Tabs click listener
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                selectedCategory = (tab.getAttribute('data-category') || 'all').toLowerCase();
+                updateCatalog();
+            });
+        });
+
+        // Header / Footer / Mobile category links smooth in-page filter when already on Shop page
+        document.querySelectorAll('a[href*="category="]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href') || '';
+                const match = href.match(/category=([a-z]+)/i);
+                if (!match) return;
+                e.preventDefault();
+                selectedCategory = match[1].toLowerCase();
+                updateCatalog();
+                const catalogSec = document.getElementById('catalog');
+                if (catalogSec) catalogSec.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
 
         // Scent Family Chips click listener
         scentChips.forEach(chip => {
@@ -570,6 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Reset all filters
         const resetAllFilters = () => {
+            selectedCategory = 'all';
             selectedFamily = 'all';
             searchQuery = '';
             sortMode = 'featured';
@@ -588,16 +729,24 @@ document.addEventListener('DOMContentLoaded', () => {
         if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetAllFilters);
         if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
 
-        // URL Search Parameter initialization (e.g. ?search=rose)
+        // URL Parameter initialization (?category=men|women|unisex, ?search=rose)
         const urlParams = new URLSearchParams(window.location.search);
+        const paramCategory = (urlParams.get('category') || '').trim().toLowerCase();
         const paramSearch = urlParams.get('search');
+
+        if (['men', 'women', 'unisex'].includes(paramCategory)) {
+            selectedCategory = paramCategory;
+        }
 
         if (paramSearch) {
             if (catalogSearchInput) {
                 catalogSearchInput.value = paramSearch;
-                searchQuery = paramSearch.trim().toLowerCase();
-                updateCatalog();
             }
+            searchQuery = paramSearch.trim().toLowerCase();
+        }
+
+        if (selectedCategory !== 'all' || searchQuery) {
+            updateCatalog();
         }
     }
 
