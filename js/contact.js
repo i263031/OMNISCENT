@@ -1,147 +1,304 @@
-/* ===== Omniscent shared helpers ===== */
-(function () {
-  var KEYS = { cart: 'omniscent_cart', wish: 'omniscent_wishlist' };
+/**
+ * OMNISCENT — Page 15: Contact Us & Support Logic
+ * Handles validated inquiry form + saved ticket history in localStorage,
+ * 14-day return eligibility calculator, boutique location filter, and FAQ accordion.
+ */
 
-  var Omni = window.Omni = {
-    keys: KEYS,
-    get: function (k, fallback) {
-      try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? fallback : v; }
-      catch (e) { return fallback; }
-    },
-    set: function (k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-    },
-    money: function (n) { return 'Rs. ' + Number(n).toLocaleString('en-US'); },
-    esc: function (s) {
-      var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-      return String(s).replace(/[&<>"']/g, function (c) { return map[c]; });
-    },
-    toast: function (msg) {
-      var t = document.getElementById('toast');
-      if (!t) return;
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(Omni._t);
-      Omni._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
-    },
-    badges: function () {
-      var cart = Omni.get(KEYS.cart, []), n = 0;
-      cart.forEach(function (i) { n += i.qty; });
-      var cb = document.getElementById('cartBadge'), wb = document.getElementById('wishBadge');
-      if (cb) cb.textContent = n;
-      if (wb) wb.textContent = Omni.get(KEYS.wish, []).length;
-    },
-    addToCart: function (id, qty) {
-      var cart = Omni.get(KEYS.cart, []), found = false;
-      cart.forEach(function (i) { if (i.id === id) { i.qty += qty || 1; found = true; } });
-      if (!found) cart.push({ id: id, qty: qty || 1 });
-      Omni.set(KEYS.cart, cart);
-      Omni.badges();
-    },
-    check: function (el, ok, msg) {
-      var f = el.closest('.field');
-      f.classList.toggle('invalid', !ok);
-      var e = f.querySelector('.err');
-      if (e) e.textContent = ok ? '' : msg;
-      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      return ok;
-    },
-    isEmail: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
-    isPhone: function (v) { return /^\+?[0-9\s-]{10,16}$/.test(v); }
+(function () {
+  'use strict';
+
+  var Store = window.OmniscentStore;
+  if (!Store) return;
+
+  var state = {
+    inquiries: Store.load(Store.STORAGE_KEYS.INQUIRIES, []),
+    selectedCity: 'All',
+    faqQuery: ''
   };
 
-  /* demo data: seeds the wishlist the first time any page loads */
-  if (Omni.get(KEYS.wish, null) === null) {
-    Omni.set(KEYS.wish, ['bleu', 'miss', 'sauvage', 'si', 'oud', 'br540']);
+  function setError(inputId, errId, msg) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errId);
+    if (input) input.classList.toggle('is-invalid', Boolean(msg));
+    if (err) err.textContent = msg || '';
   }
 
-  /* header, mobile menu, footer year, newsletter */
-  var header = document.getElementById('siteHeader');
-  var toggle = document.getElementById('menuToggle');
-  var menu = document.getElementById('mainNav');
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  toggle.addEventListener('click', function () {
-    var open = menu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  document.getElementById('year').textContent = new Date().getFullYear();
+  function renderInquiries() {
+    var list = document.getElementById('recent-tickets-list');
+    if (!list) return;
 
-  var nf = document.getElementById('newsForm'), ne = document.getElementById('newsEmail');
-  nf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!Omni.isEmail(ne.value.trim())) { Omni.toast('Enter a valid email address.'); ne.focus(); return; }
-    Omni.toast('You are subscribed. Welcome to the loop.');
-    nf.reset();
-  });
-
-  /* clear a field's error as soon as the person edits it */
-  document.addEventListener('input', function (e) {
-    var f = e.target.closest ? e.target.closest('.field.invalid') : null;
-    if (!f) return;
-    f.classList.remove('invalid');
-    var er = f.querySelector('.err');
-    if (er) er.textContent = '';
-  });
-
-  Omni.badges();
-})();
-/* ===== /shared helpers ===== */
-
-
-/* ===== Page 15: Contact us / support ===== */
-(function () {
-  function $(id) { return document.getElementById(id); }
-  var form = $('contactForm'), wrap = $('formWrap'), done = $('formDone');
-  var msg = $('message'), count = $('msgCount');
-
-  msg.addEventListener('input', function () {
-    count.textContent = msg.value.length + ' / ' + msg.maxLength;
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = $('cName'), m = $('cEmail'), p = $('cPhone'), t = $('cTopic'), ok = true;
-    ok = Omni.check(n, n.value.trim().length >= 2, 'Enter your full name.') && ok;
-    ok = Omni.check(m, Omni.isEmail(m.value.trim()), 'Enter a valid email address.') && ok;
-    ok = Omni.check(p, p.value.trim() === '' || Omni.isPhone(p.value.trim()), 'Enter a valid phone number or leave it empty.') && ok;
-    ok = Omni.check(t, t.value !== '', 'Choose a topic.') && ok;
-    ok = Omni.check(msg, msg.value.trim().length >= 10, 'Write at least 10 characters.') && ok;
-    if (!ok) {
-      var firstBad = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
-      if (firstBad) firstBad.focus();
+    if (state.inquiries.length === 0) {
+      list.innerHTML =
+        '<p class="lead-text" style="font-size:0.86rem">No support tickets submitted from this browser yet. Submitted inquiries appear here for quick reference.</p>';
       return;
     }
-    /* send {name, email, phone, topic, message} to your backend here */
-    $('doneText').textContent = 'Thank you, ' + n.value.trim().split(' ')[0] + '. We will reply to ' + m.value.trim() + ' within one working day.';
-    wrap.hidden = true;
-    done.hidden = false;
-    done.focus();
-    form.reset();
-    count.textContent = '0 / ' + msg.maxLength;
-  });
 
-  $('againBtn').addEventListener('click', function () {
-    done.hidden = true;
-    wrap.hidden = false;
-    $('cName').focus();
-  });
+    list.innerHTML = state.inquiries
+      .slice(0, 5)
+      .map(function (tkt) {
+        return (
+          '<article class="soft-surface" style="padding:1rem;margin-bottom:0.75rem">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap">' +
+          '<strong>' + Store.escapeHtml(tkt.ticketId) + ' — ' + Store.escapeHtml(tkt.topic) + '</strong>' +
+          '<span class="status-pill status-processing">Open · ' + Store.escapeHtml(tkt.date) + '</span>' +
+          '</div>' +
+          '<p class="lead-text" style="font-size:0.84rem;margin-top:0.35rem">' + Store.escapeHtml(tkt.message) + '</p>' +
+          '<p class="lead-text" style="font-size:0.78rem;margin-top:0.35rem">Reply via ' + Store.escapeHtml(tkt.channel) + ' (' + Store.escapeHtml(tkt.email) + ')' +
+          (tkt.orderId ? ' · Order ' + Store.escapeHtml(tkt.orderId) : '') + '</p>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
 
-  /* FAQ accordion: one answer open at a time */
-  var qs = document.querySelectorAll('.faq-q');
-  qs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var wasOpen = b.getAttribute('aria-expanded') === 'true';
-      qs.forEach(function (x) {
-        x.setAttribute('aria-expanded', 'false');
-        $(x.getAttribute('aria-controls')).hidden = true;
-      });
-      if (!wasOpen) {
-        b.setAttribute('aria-expanded', 'true');
-        $(b.getAttribute('aria-controls')).hidden = false;
-      }
+  function renderStores() {
+    var grid = document.getElementById('stores-grid');
+    if (!grid) return;
+
+    var filtered = Store.STORES.filter(function (store) {
+      return state.selectedCity === 'All' || store.city === state.selectedCity;
     });
+
+    grid.innerHTML = filtered
+      .map(function (store) {
+        var services = store.services
+          .map(function (srv) {
+            return '<span class="status-pill status-rose">' + Store.escapeHtml(srv) + '</span>';
+          })
+          .join(' ');
+        return (
+          '<article class="store-card">' +
+          '<span class="eyebrow-row" style="font-size:0.68rem">' + Store.escapeHtml(store.city) + '</span>' +
+          '<h3 style="font-family:var(--font-serif);font-size:1.25rem;margin:0.2rem 0">' + Store.escapeHtml(store.name) + '</h3>' +
+          '<p class="lead-text" style="font-size:0.86rem">' + Store.escapeHtml(store.address) + '</p>' +
+          '<p class="lead-text" style="font-size:0.84rem"><strong>Hours:</strong> ' + Store.escapeHtml(store.hours) + '</p>' +
+          '<p class="lead-text" style="font-size:0.84rem"><strong>Phone:</strong> ' + Store.escapeHtml(store.phone) + '</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.35rem">' + services + '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  function renderFaqs() {
+    var list = document.getElementById('faq-accordion');
+    if (!list) return;
+
+    var q = state.faqQuery.trim().toLowerCase();
+    var filtered = Store.FAQS.filter(function (faq) {
+      if (!q) return true;
+      return (
+        faq.question.toLowerCase().indexOf(q) !== -1 ||
+        faq.answer.toLowerCase().indexOf(q) !== -1 ||
+        faq.category.toLowerCase().indexOf(q) !== -1
+      );
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML =
+        '<div class="empty-state">' +
+        '<p class="lead-text" style="margin:0 auto">No FAQ entries match "' + Store.escapeHtml(state.faqQuery) + '".</p>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = filtered
+      .map(function (faq, index) {
+        var openByDefault = index === 0 && !q;
+        return (
+          '<div class="accordion-item">' +
+          '<button type="button" class="accordion-trigger" aria-expanded="' + String(openByDefault) + '" aria-controls="panel-' + faq.id + '">' +
+          '<span>' + Store.escapeHtml(faq.question) + '</span>' +
+          '<span aria-hidden="true">' + (openByDefault ? '−' : '+') + '</span>' +
+          '</button>' +
+          '<div id="panel-' + faq.id + '" class="accordion-panel ' + (openByDefault ? 'open' : '') + '">' +
+          '<p style="margin:0">' + Store.escapeHtml(faq.answer) + '</p>' +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function bindEvents() {
+    // Character counter on message textarea
+    var msgInput = document.getElementById('contact-message');
+    var charCounter = document.getElementById('message-char-count');
+    if (msgInput && charCounter) {
+      msgInput.addEventListener('input', function () {
+        var len = msgInput.value.length;
+        charCounter.textContent = len + ' / 500 characters';
+      });
+    }
+
+    // Contact inquiry form validation & submit
+    var form = document.getElementById('contact-form');
+    var banner = document.getElementById('contact-feedback');
+    if (form) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = document.getElementById('contact-name').value.trim();
+        var email = document.getElementById('contact-email').value.trim();
+        var orderId = document.getElementById('contact-order-id').value.trim().toUpperCase();
+        var topic = document.getElementById('contact-topic').value;
+        var channel = document.getElementById('contact-channel').value;
+        var message = document.getElementById('contact-message').value.trim();
+
+        var valid = true;
+
+        if (name.length < 2) {
+          setError('contact-name', 'err-contact-name', 'Please enter your full name (at least 2 characters).');
+          valid = false;
+        } else {
+          setError('contact-name', 'err-contact-name', '');
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError('contact-email', 'err-contact-email', 'Enter a valid email address (e.g. name@domain.com).');
+          valid = false;
+        } else {
+          setError('contact-email', 'err-contact-email', '');
+        }
+
+        if (orderId && !/^OMN-\d{4}$/.test(orderId)) {
+          setError('contact-order-id', 'err-contact-order', 'Order ID should follow format OMN-1234 (or leave blank).');
+          valid = false;
+        } else {
+          setError('contact-order-id', 'err-contact-order', '');
+        }
+
+        if (!topic) {
+          setError('contact-topic', 'err-contact-topic', 'Please select an inquiry topic.');
+          valid = false;
+        } else {
+          setError('contact-topic', 'err-contact-topic', '');
+        }
+
+        if (message.length < 15) {
+          setError('contact-message', 'err-contact-message', 'Please describe your inquiry in at least 15 characters.');
+          valid = false;
+        } else {
+          setError('contact-message', 'err-contact-message', '');
+        }
+
+        if (!valid) return;
+
+        var ticketId = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
+        var ticket = {
+          ticketId: ticketId,
+          name: name,
+          email: email,
+          orderId: orderId,
+          topic: topic,
+          channel: channel,
+          message: message,
+          date: new Date().toISOString().slice(0, 10)
+        };
+
+        state.inquiries.unshift(ticket);
+        Store.save(Store.STORAGE_KEYS.INQUIRIES, state.inquiries);
+        renderInquiries();
+        form.reset();
+        if (charCounter) charCounter.textContent = '0 / 500 characters';
+
+        if (banner) {
+          banner.hidden = false;
+          banner.className = 'alert-banner alert-success';
+          banner.textContent =
+            'Thank you, ' + name + '! Ticket ' + ticketId + ' has been logged. Our concierge responds within 4 business hours.';
+        }
+        Store.showToast('Support ticket ' + ticketId + ' submitted.');
+      });
+    }
+
+    // 14-day Return Eligibility Calculator
+    var returnForm = document.getElementById('return-calc-form');
+    var returnOut = document.getElementById('return-calc-result');
+    if (returnForm && returnOut) {
+      returnForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var dateStr = document.getElementById('return-date').value;
+        var sealed = document.getElementById('return-sealed').checked;
+
+        if (!dateStr) {
+          returnOut.hidden = false;
+          returnOut.className = 'alert-banner alert-error';
+          returnOut.textContent = 'Please select your delivery date first.';
+          return;
+        }
+
+        var delivered = new Date(dateStr + 'T00:00:00');
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var diffDays = Math.floor((today.getTime() - delivered.getTime()) / (1000 * 60 * 60 * 24));
+
+        returnOut.hidden = false;
+        if (diffDays < 0) {
+          returnOut.className = 'alert-banner alert-error';
+          returnOut.textContent = 'Delivery date cannot be in the future.';
+          return;
+        }
+        if (!sealed) {
+          returnOut.className = 'alert-banner alert-error';
+          returnOut.textContent =
+            'Not eligible for standard return: cellophane seal must be intact (unless bottle arrived damaged).';
+          return;
+        }
+        if (diffDays <= 14) {
+          var remaining = 14 - diffDays;
+          returnOut.className = 'alert-banner alert-success';
+          returnOut.textContent =
+            'Eligible for Return or Exchange! Delivered ' + diffDays + ' day(s) ago (' + remaining + ' day(s) left in your 14-day window).';
+        } else {
+          returnOut.className = 'alert-banner alert-error';
+          returnOut.textContent =
+            'Outside 14-day return window (' + diffDays + ' days since delivery). Contact our concierge for special cases.';
+        }
+      });
+    }
+
+    // Store city filters
+    var cityPills = document.querySelectorAll('[data-store-city]');
+    for (var i = 0; i < cityPills.length; i++) {
+      cityPills[i].addEventListener('click', function () {
+        state.selectedCity = this.getAttribute('data-store-city');
+        for (var j = 0; j < cityPills.length; j++) {
+          cityPills[j].classList.toggle('active', cityPills[j] === this);
+        }
+        renderStores();
+      });
+    }
+
+    // FAQ search
+    var faqSearch = document.getElementById('faq-search-input');
+    if (faqSearch) {
+      faqSearch.addEventListener('input', function () {
+        state.faqQuery = faqSearch.value;
+        renderFaqs();
+      });
+    }
+
+    // FAQ accordion toggle
+    document.addEventListener('click', function (event) {
+      var trigger = event.target.closest('.accordion-trigger');
+      if (!trigger) return;
+      var panelId = trigger.getAttribute('aria-controls');
+      var panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!isExpanded));
+      panel.classList.toggle('open', !isExpanded);
+      var icon = trigger.querySelector('span[aria-hidden="true"]');
+      if (icon) icon.textContent = isExpanded ? '+' : '−';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    Store.initSharedShell();
+    renderInquiries();
+    renderStores();
+    renderFaqs();
+    bindEvents();
   });
 })();
