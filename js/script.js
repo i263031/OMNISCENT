@@ -56,24 +56,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ==========================================================================
        MODULE 2: SHOPPING CART & NOTIFICATION SYSTEM
-       Handles adding items, persisting count in localStorage, animating cart badge,
-       and displaying luxury toast notification.
+       Unified single source of truth: localStorage['omniscent_cart_items']
+       Handles adding items, persisting items in localStorage, synchronizing the
+       cart badge count directly from stored items, and displaying toast feedback.
        ========================================================================== */
-    let cartItemCount = 0;
-    try {
-        const savedCount = localStorage.getItem('omniscent_cart_count');
-        if (savedCount !== null) {
-            cartItemCount = parseInt(savedCount, 10) || 0;
+    const STORAGE_KEY_ITEMS = 'omniscent_cart_items';
+    const STORAGE_KEY_COUNT = 'omniscent_cart_count';
+
+    /**
+     * Safely load cart items array from localStorage
+     * @returns {Array} Array of cart item objects
+     */
+    const getStoredCartItems = () => {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_ITEMS);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
         }
-    } catch (e) {
-        // Fallback for sandboxed or private browsing environments
-        cartItemCount = 0;
-    }
+    };
+
+    /**
+     * Calculate total badge count directly from stored items
+     * @param {Array} items
+     * @returns {number} Total quantity
+     */
+    const computeCartTotalQty = (items) => {
+        if (!Array.isArray(items)) return 0;
+        return items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+    };
 
     const cartCountElement = document.getElementById('cartCount');
-    if (cartCountElement) {
-        cartCountElement.textContent = cartItemCount;
-    }
+
+    /**
+     * Synchronize header cart badge with stored items
+     * @param {boolean} animate Whether to trigger bounce animation
+     * @returns {number} Synchronized count
+     */
+    const syncCartBadge = (animate = false) => {
+        const items = getStoredCartItems();
+        const totalQty = computeCartTotalQty(items);
+
+        try {
+            localStorage.setItem(STORAGE_KEY_COUNT, String(totalQty));
+        } catch (e) {}
+
+        if (cartCountElement) {
+            cartCountElement.textContent = totalQty;
+            if (animate) {
+                cartCountElement.classList.remove('bounce');
+                void cartCountElement.offsetWidth; // Reflow for animation restart
+                cartCountElement.classList.add('bounce');
+            }
+        }
+        return totalQty;
+    };
+
+    // Initialize badge immediately from stored items (single source of truth)
+    syncCartBadge(false);
 
     const cartToast = document.getElementById('cartToast');
     const toastProductName = document.getElementById('toastProductName');
@@ -102,22 +143,49 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /**
-     * Increment cart count and trigger bounce animation
-     * @param {number} qty 
+     * Add or merge an item into omniscent_cart_items in localStorage
+     * and update header badge in real time.
+     * @param {{ productId: number|string, name: string, brand: string, img: string, size: string, price: number, qty: number }} itemData
      */
-    const updateCartCount = (qty = 1) => {
-        cartItemCount += qty;
+    const addProductToCartStorage = (itemData) => {
+        const items = getStoredCartItems();
+        const productId = itemData.productId || 1;
+        const size = itemData.size || '50ml';
+        const cartId = `${productId}-${size}`;
+        const qtyToAdd = parseInt(itemData.qty, 10) || 1;
+
+        const existing = items.find(i => i.cartId === cartId);
+        if (existing) {
+            existing.qty = Math.min((parseInt(existing.qty, 10) || 0) + qtyToAdd, 10);
+        } else {
+            items.push({
+                cartId: cartId,
+                productId: productId,
+                name: itemData.name || 'Perfume',
+                brand: itemData.brand || 'OMNISCENT',
+                img: itemData.img || 'product-signature-rose.png',
+                size: size,
+                price: Math.round(Number(itemData.price) || 4500),
+                qty: Math.min(qtyToAdd, 10)
+            });
+        }
+
         try {
-            localStorage.setItem('omniscent_cart_count', cartItemCount);
+            localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
         } catch (e) {}
 
-        if (cartCountElement) {
-            cartCountElement.textContent = cartItemCount;
-            cartCountElement.classList.remove('bounce');
-            void cartCountElement.offsetWidth; // Reflow for CSS animation restart
-            cartCountElement.classList.add('bounce');
+        // Update badge with bounce animation
+        syncCartBadge(true);
+
+        // If cart.js is active on this page, notify it to re-render
+        if (typeof window.omniscentOnCartUpdated === 'function') {
+            window.omniscentOnCartUpdated();
         }
     };
+
+    // Expose globally so other pages/scripts can safely invoke it
+    window.omniscentAddToCart = addProductToCartStorage;
+    window.omniscentSyncBadge = syncCartBadge;
 
     // Attach event listeners to all Add-to-Cart buttons in grids
     const bindAddToCartButtons = () => {
@@ -128,7 +196,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 event.preventDefault();
                 event.stopPropagation();
                 const productCard = button.closest('.product-card');
-                const productName = productCard ? (productCard.querySelector('.product-name')?.textContent || 'Perfume') : 'Perfume';
+                const productName = productCard ? (productCard.querySelector('.product-name')?.textContent?.trim() || 'Perfume') : 'Perfume';
+
+                // Extract product ID
+                const rawId = productCard?.getAttribute('data-id') || productCard?.getAttribute('data-product-id');
+                const dataId = rawId ? parseInt(rawId, 10) : 1;
+
+                // Extract price
+                let dataPrice = 0;
+                if (productCard?.hasAttribute('data-price')) {
+                    dataPrice = parseFloat(productCard.getAttribute('data-price')) || 0;
+                }
+                if (!dataPrice && productCard) {
+                    const priceEl = productCard.querySelector('.product-price');
+                    if (priceEl) {
+                        const cleanPrice = priceEl.textContent.replace(/[^0-9.]/g, '');
+                        dataPrice = parseFloat(cleanPrice) || 0;
+                    }
+                }
+                if (!dataPrice) dataPrice = 4500;
+
+                // Extract image file
+                const imgEl = productCard?.querySelector('img');
+                const imgSrc = imgEl ? (imgEl.getAttribute('src') || imgEl.src) : '';
+                const imgFile = imgSrc.split('/').pop().split('\\').pop() || 'product-signature-rose.png';
+
+                // Extract brand
+                const dataBrand = productCard?.querySelector('.product-brand')?.textContent?.trim() || 'OMNISCENT';
 
                 // Visual feedback on button
                 const originalHTML = button.innerHTML;
@@ -146,7 +240,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     button.style.color = '';
                 }, 1200);
 
-                updateCartCount(1);
+                // Save complete product details directly into omniscent_cart_items and sync badge
+                addProductToCartStorage({
+                    productId: dataId,
+                    name:      productName,
+                    brand:     dataBrand,
+                    img:       imgFile,
+                    size:      '50ml',
+                    price:     dataPrice,
+                    qty:       1
+                });
+
                 showCartToast(productName);
             };
         });
@@ -979,7 +1083,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const selectedSizeBtn = document.querySelector('.size-options .size-btn.active');
             const selectedSize = selectedSizeBtn ? selectedSizeBtn.getAttribute('data-size') : '50ml';
 
-            updateCartCount(currentQuantity);
+            // Save complete product details directly into omniscent_cart_items and sync badge
+            addProductToCartStorage({
+                productId: currentModalProduct.id,
+                name:      currentModalProduct.name,
+                brand:     currentModalProduct.brand,
+                img:       currentModalProduct.img,
+                size:      selectedSize,
+                price:     Math.round(currentModalProduct.price * currentMultiplier),
+                qty:       currentQuantity
+            });
+
             showCartToast(`${currentModalProduct.name} (${selectedSize}) x${currentQuantity}`);
 
             // Visual feedback on modal CTA button
