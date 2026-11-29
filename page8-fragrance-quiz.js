@@ -91,18 +91,17 @@
       summary:
         "You favor rich, architectural depth that commands attention without shouting. Blended at 30% extrait oil, Woody Amber Extrait unfolds from spiced saffron into smoldering resin and creamy sandalwood.",
       runner: { name: "Signature Floral EDP", meta: "Rs. 22,999 · 50 ml (Layering Match)", url: "page6-signature-floral.html" }
-    },
-    fresh: {
-      name: "Bleu de Chanel",
-      styledTitle: "Bleu de <em>Chanel</em>",
+    },    fresh: {
+      name: "Signature Floral EDP",
+      styledTitle: "Signature <em>Floral</em> EDP",
       archetype: "THE TAILORED MINIMALIST",
-      price: 24999,
-      size: "100 ml",
-      url: "page7-woody-amber.html",
+      price: 22999,
+      size: "50 ml",
+      url: "page6-signature-floral.html",
       accent: "#9AB0BA",
-      notes: ["Zesty Grapefruit", "Crushed Mint", "Dry Cedarwood", "Incense"],
+      notes: ["Calabrian Bergamot", "Grasse Damask Rose", "White Peony", "Cashmere Musk"],
       summary:
-        "Clean structure and effortless poise define your signature. Crisp citrus meets dry cedarwood and subtle incense for an unmistakable everyday classic.",
+        "Your answers lean toward a clean, bright scent. Signature Floral EDP is the closest available match in the current Omniscent collection, pairing Calabrian bergamot with rose, peony and cashmere musk.",
       runner: { name: "Woody Amber Extrait", meta: "Rs. 26,499 · 50 ml", url: "page7-woody-amber.html" }
     },
     woody: {
