@@ -323,10 +323,12 @@ input {
     letter-spacing: 0.02em;
     padding: 0.2rem 0.4rem;
     letter-spacing: 0.02em;
+    white-space: nowrap;
     transition: var(--transition-smooth);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
     color: var(--color-accent-rose);
 }
 
@@ -2456,7 +2458,9 @@ input {
 .footer-nav {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.05rem;
 }
 
 .footer-link {
@@ -2464,9 +2468,11 @@ input {
     font-weight: 500;
     color: var(--color-text-main);
     letter-spacing: 0.02em;
+    white-space: nowrap;
 }
 
-.footer-link:hover {
+.footer-link:hover,
+.footer-link.active {
     color: var(--color-accent-rose);
 }
 
@@ -2764,7 +2770,7 @@ input {
     }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
     .nav-container {
         grid-template-columns: 1fr auto;
         padding: 0.5rem 1.5rem;

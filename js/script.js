@@ -2124,47 +2124,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ==========================================================================
        MODULE 3: HERO CAROUSEL CONTROLS (HOMEPAGE)
-       Handles slides 01 / 04, updating slides, text content, and hero visual image.
+       Handles slides 01 / 03, updating slides, text content, and hero visual image.
        ========================================================================== */
     const heroSlidesData = [
         {
             tagline: "MORE THAN A FRAGRANCE",
             title: `A Signature<br>of <span class="accent-italic">You</span>`,
             description: "Discover luxury perfumes crafted to leave a lasting impression.",
-            image: "hero-slide-1.png",
+            image: "carosal-1.jpeg",
             alt: "Omniscent Signature Rose Perfume on Pedestal with Cherry Blossoms"
         },
         {
             tagline: "TIMELESS ELEGANCE",
             title: `The Art<br>of <span class="accent-italic">Essence</span>`,
             description: "Immerse yourself in rare botanicals and masterfully blended notes.",
-            image: "hero-slide-2.png",
+            image: "carosal-2.jpeg",
             alt: "Omniscent Midnight Sapphire Perfume Bottle in Luxury Archway"
         },
         {
             tagline: "EXCLUSIVE RELEASE",
             title: `Symphony<br>of <span class="accent-italic">Scent</span>`,
             description: "Bold, seductive fragrances formulated for unforgettable moments.",
-            image: "hero-slide-3.png",
+            image: "carosal-3.jpeg",
             alt: "Omniscent Golden Amber Perfume with Warm Radiance"
-        },
-        {
-            tagline: "BESPOKE PERFUMERY",
-            title: `Pure Luxury<br><span class="accent-italic">Defined</span>`,
-            description: "Hand-poured artisan aromas that awaken the senses.",
-            image: "hero-slide-4.png",
-            alt: "Omniscent Ruby Velvet Perfume Bottle with Floral Silhouette"
         }
     ];
 
     let currentSlideIndex = 0;
     const currentSlideElement = document.getElementById('currentSlide');
+    const totalSlidesElement = document.querySelector('.total-slides');
     const heroTaglineElement = document.getElementById('heroTaglineText');
     const heroTitleElement = document.getElementById('heroTitle');
     const heroDescElement = document.getElementById('heroDescription');
     const heroImgElement = document.querySelector('.hero-img');
     const prevSlideBtn = document.getElementById('prevSlide');
     const nextSlideBtn = document.getElementById('nextSlide');
+
+    if (totalSlidesElement) {
+        totalSlidesElement.textContent = String(heroSlidesData.length).padStart(2, '0');
+    }
 
     const renderSlide = (index) => {
         const slide = heroSlidesData[index];
@@ -2396,6 +2394,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const emptyResetBtn = document.getElementById('btnEmptyReset');
 
         // Current filter states
+        let selectedCategory = 'all';
         let selectedFamily = 'all';
         let searchQuery = '';
         let sortMode = 'featured';
@@ -2407,21 +2406,26 @@ document.addEventListener('DOMContentLoaded', () => {
             let visibleCount = 0;
 
             productCards.forEach(card => {
+                const cardCategory = (card.getAttribute('data-category') || '').toLowerCase();
                 const cardFamily = (card.getAttribute('data-family') || '').toLowerCase();
                 const cardName = (card.getAttribute('data-name') || '').toLowerCase();
                 const cardBrand = (card.querySelector('.product-brand')?.textContent || '').toLowerCase();
                 const cardNotes = (card.querySelector('.product-notes')?.textContent || '').toLowerCase();
 
-                // 1. Scent Family filter (Floral, Woody, Amber, Fresh, Gourmand)
+                // 1. Gender/Category filter (Men, Women, Unisex)
+                const matchesCategory = (selectedCategory === 'all') || (cardCategory === selectedCategory);
+
+                // 2. Scent Family filter (Floral, Woody, Amber, Fresh, Gourmand)
                 const matchesFamily = (selectedFamily === 'all') || (cardFamily === selectedFamily);
 
-                // 2. Search query filter
+                // 3. Search query filter
                 const matchesSearch = !searchQuery || 
                     cardName.includes(searchQuery) || 
                     cardBrand.includes(searchQuery) || 
-                    cardNotes.includes(searchQuery);
+                    cardNotes.includes(searchQuery) ||
+                    cardCategory === searchQuery;
 
-                if (matchesFamily && matchesSearch) {
+                if (matchesCategory && matchesFamily && matchesSearch) {
                     card.style.display = 'flex';
                     card.classList.remove('card-hidden');
                     visibleCount++;
@@ -2433,7 +2437,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update result count readout
             if (countDisplay) {
-                countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> luxury fragrance${visibleCount === 1 ? '' : 's'}`;
+                const categoryLabel = selectedCategory !== 'all' ? ` (${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)})` : '';
+                countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> luxury fragrance${visibleCount === 1 ? '' : 's'}${categoryLabel}`;
             }
 
             // Handle empty state
@@ -2448,7 +2453,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Show "Clear All Filters" button if filters are active
-            const hasActiveFilters = (selectedFamily !== 'all') || (searchQuery !== '');
+            const hasActiveFilters = (selectedCategory !== 'all') || (selectedFamily !== 'all') || (searchQuery !== '');
             if (resetFiltersBtn) {
                 resetFiltersBtn.style.display = hasActiveFilters ? 'inline-block' : 'none';
             }
@@ -2537,6 +2542,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Reset all filters
         const resetAllFilters = () => {
+            selectedCategory = 'all';
             selectedFamily = 'all';
             searchQuery = '';
             sortMode = 'featured';
@@ -2549,22 +2555,41 @@ document.addEventListener('DOMContentLoaded', () => {
             if (catalogSearchInput) catalogSearchInput.value = '';
             if (catalogSortSelect) catalogSortSelect.value = 'featured';
 
+            if (window.location.search && window.history?.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+
             updateCatalog();
         };
 
         if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetAllFilters);
         if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
 
-        // URL Search Parameter initialization (e.g. ?search=rose)
+        // URL Parameter initialization (e.g. ?category=men or ?search=rose)
         const urlParams = new URLSearchParams(window.location.search);
+        const paramCategory = (urlParams.get('category') || '').trim().toLowerCase();
         const paramSearch = urlParams.get('search');
+
+        if (['men', 'women', 'unisex'].includes(paramCategory)) {
+            selectedCategory = paramCategory;
+            document.querySelectorAll('.nav-link, .footer-link, .mobile-nav-link').forEach(link => {
+                const href = link.getAttribute('href') || '';
+                if (href.includes(`category=${paramCategory}`)) {
+                    link.classList.add('active');
+                }
+            });
+            document.querySelectorAll('.nav-pill.active').forEach(pill => pill.classList.remove('active'));
+        }
 
         if (paramSearch) {
             if (catalogSearchInput) {
                 catalogSearchInput.value = paramSearch;
                 searchQuery = paramSearch.trim().toLowerCase();
-                updateCatalog();
             }
+        }
+
+        if (selectedCategory !== 'all' || searchQuery) {
+            updateCatalog();
         }
     }
 

@@ -454,7 +454,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.25rem;
+    padding: 0;
     overflow: hidden;
 }
 
@@ -465,12 +465,14 @@ button {
     border-radius: 98px calc(var(--radius-lg) - 8px) calc(var(--radius-lg) - 8px) calc(var(--radius-lg) - 8px);
     border: 1px solid rgba(255, 255, 255, 0.65);
     pointer-events: none;
+    z-index: 2;
 }
 
+.gift-hero-img,
 .gift-box-illustration {
     width: 100%;
     height: 100%;
-    max-width: 440px;
+    object-fit: cover;
     display: block;
 }
 
@@ -745,11 +747,24 @@ button {
 /* Card visual / image area */
 .gift-card-visual {
     background: var(--bg-alt, #F4E3DB);
-    padding: 28px 20px 12px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
+    height: 260px;
+    overflow: hidden;
+}
+
+.gift-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gift-card:hover .gift-card-img {
+    transform: scale(1.05);
 }
 
 .gift-card-visual svg {
@@ -832,7 +847,8 @@ button {
 }
 
 .btn-add-bag:hover,
-.btn-add-bag:focus-visible {
+.btn-add-bag:focus-visible,
+.btn-add-bag.is-added {
     background: var(--accent-rose, #C77A73);
     color: #FFFFFF;
     transform: scale(1.03);

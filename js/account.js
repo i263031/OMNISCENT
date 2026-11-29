@@ -474,6 +474,10 @@
       });
     }
 
+  $('logoutBtn').addEventListener('click', function () {
+    Omni.toast('You have been signed out.');
+    setTimeout(function () { window.location.href = '../index.html'; }, 900);
+  });
     // Order status filters
     var statusPills = document.querySelectorAll('[data-order-status]');
     for (var s = 0; s < statusPills.length; s++) {
