@@ -59,28 +59,93 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchModal = document.getElementById('searchModal');
     if (searchBtn && !searchModal) {
         searchBtn.addEventListener('click', () => {
-            window.location.href = '02.  shop.html';
+            window.location.href = '../shop.html';
         });
     }
 
-    // 5. Add to Bag — toast notification for product cards
+    // 5. Add to Bag — persist to shared Omniscent cart in localStorage + update badge + toast
+    const CART_ITEMS_KEY = 'omniscent_cart_items';
+    const CART_COUNT_KEY = 'omniscent_cart_count';
+
+    const readBag = () => {
+        try {
+            const raw = localStorage.getItem(CART_ITEMS_KEY);
+            if (raw === null) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    };
+
+    const writeBag = (items) => {
+        const totalQty = items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+        try {
+            localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(items));
+            localStorage.setItem(CART_COUNT_KEY, String(totalQty));
+        } catch (e) {}
+
+        const cartCountEl = document.getElementById('cartCount');
+        if (cartCountEl) {
+            cartCountEl.textContent = totalQty;
+            cartCountEl.classList.remove('bounce');
+            void cartCountEl.offsetWidth;
+            cartCountEl.classList.add('bounce');
+        }
+    };
+
     const addBagBtns = document.querySelectorAll('.btn-add-bag');
     addBagBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const product = btn.dataset.product || 'Item';
+        btn.addEventListener('click', (event) => {
+            event.preventDefault();
+            const product = btn.dataset.product || 'Gift Set';
+            const price = parseInt(btn.dataset.price, 10) || 650;
+            const id = btn.dataset.id || `gift-${product.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+            const img = btn.dataset.img || 'gift-signature-box.jpg';
 
-            // Try to reuse homepage toast if present
+            const currentBag = readBag();
+            const existingIndex = currentBag.findIndex(
+                (entry) => entry.name === product && entry.size === 'Gift Box'
+            );
+
+            if (existingIndex >= 0) {
+                currentBag[existingIndex].qty = Math.min(20, (currentBag[existingIndex].qty || 1) + 1);
+            } else {
+                currentBag.push({
+                    id,
+                    name: product,
+                    brand: 'Omniscent Gift Set',
+                    size: 'Gift Box',
+                    price,
+                    img,
+                    qty: 1
+                });
+            }
+
+            writeBag(currentBag);
+
+            // Button visual feedback
+            const originalText = btn.textContent;
+            btn.textContent = 'Added ✓';
+            btn.classList.add('is-added');
+            clearTimeout(btn._addedTimer);
+            btn._addedTimer = setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('is-added');
+            }, 1300);
+
+            // Reuse shared #cartToast if present
             const toastEl = document.getElementById('cartToast');
             const toastName = document.getElementById('toastProductName');
             if (toastEl && toastName) {
                 toastName.textContent = product;
-                toastEl.classList.add('visible');
+                toastEl.classList.add('active');
                 clearTimeout(toastEl._giftTimer);
-                toastEl._giftTimer = setTimeout(() => toastEl.classList.remove('visible'), 3200);
+                toastEl._giftTimer = setTimeout(() => toastEl.classList.remove('active'), 3600);
                 return;
             }
 
-            // Fallback: inline banner toast (shown below the button)
+            // Fallback toast
             const existing = document.getElementById('giftToast');
             if (existing) existing.remove();
             const toast = document.createElement('div');

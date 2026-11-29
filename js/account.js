@@ -276,7 +276,7 @@
 
   $('logoutBtn').addEventListener('click', function () {
     Omni.toast('You have been signed out.');
-    setTimeout(function () { window.location.href = 'index.html'; }, 900);
+    setTimeout(function () { window.location.href = '../index.html'; }, 900);
   });
 
   /* ---- init ---- */
