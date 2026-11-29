@@ -2026,6 +2026,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    /**
+     * Add or merge a product item into persistent cart storage
+     * @param {Object} item
+     */
+    const addProductToBag = (item) => {
+        const current = readCartItems() || [];
+        const existingIndex = current.findIndex(
+            entry => entry.name === item.name && entry.size === item.size
+        );
+
+        if (existingIndex >= 0) {
+            current[existingIndex].qty = Math.min(20, (current[existingIndex].qty || 1) + (item.qty || 1));
+        } else {
+            current.push({
+                id: item.id || Date.now(),
+                name: item.name || 'Omniscent Fragrance',
+                brand: item.brand || 'Omniscent',
+                size: item.size || '50ml',
+                price: Number(item.price) || 24999,
+                img: item.img || 'product-signature-rose.png',
+                qty: item.qty || 1
+            });
+        }
+
+        writeCartItems(current);
+        if (cartCountElement) {
+            cartCountElement.classList.remove('bounce');
+            void cartCountElement.offsetWidth;
+            cartCountElement.classList.add('bounce');
+        }
+    };
+
     const parseNumericPrice = (priceText) => {
         const digits = String(priceText || '').replace(/[^0-9]/g, '');
         return parseInt(digits, 10) || 24999;
@@ -2375,15 +2407,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================================================
-       MODULE 7: SHOP ALL CATALOG ENGINE (FILTERING, SEARCH & SORTING)
+       MODULE 7: SHOP ALL CATALOG ENGINE (CATEGORY, FILTERING, SEARCH & SORTING)
        Interactive engine powering shop.html and 02.  shop.html.
-       Displays all luxury fragrances with scent note filtering, live search,
-       and multi-criteria sorting.
+       Displays all luxury fragrances with category tabs (Men/Women/Unisex),
+       scent note filtering, live search, and multi-criteria sorting.
        ========================================================================== */
     const shopGrid = document.getElementById('shopProductsGrid');
 
     if (shopGrid) {
         const productCards = Array.from(shopGrid.querySelectorAll('.product-card'));
+        const categoryTabs = document.querySelectorAll('.cat-tab');
         const scentChips = document.querySelectorAll('.scent-chip');
         const catalogSearchInput = document.getElementById('catalogSearch');
         const clearSearchBtn = document.getElementById('clearSearch');
@@ -2399,6 +2432,27 @@ document.addEventListener('DOMContentLoaded', () => {
         let searchQuery = '';
         let sortMode = 'featured';
 
+        const syncActiveCategoryUI = () => {
+            categoryTabs.forEach(tab => {
+                const tabCat = (tab.getAttribute('data-category') || 'all').toLowerCase();
+                tab.classList.toggle('active', tabCat === selectedCategory);
+            });
+
+            // Highlight matching header/footer/mobile category links
+            document.querySelectorAll('.nav-link, .footer-link, .mobile-nav-link').forEach(link => {
+                const href = (link.getAttribute('href') || '').toLowerCase();
+                if (href.includes('category=')) {
+                    const match = href.match(/category=([a-z]+)/);
+                    const linkCat = match ? match[1] : '';
+                    link.classList.toggle('active', linkCat === selectedCategory);
+                } else if (href.endsWith('shop.html') || href.endsWith('02.  shop.html')) {
+                    if (link.classList.contains('nav-pill') || link.classList.contains('footer-link') || link.classList.contains('mobile-nav-link')) {
+                        link.classList.toggle('active', selectedCategory === 'all');
+                    }
+                }
+            });
+        };
+
         /**
          * Core catalog filtering & sorting evaluator
          */
@@ -2412,6 +2466,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const cardBrand = (card.querySelector('.product-brand')?.textContent || '').toLowerCase();
                 const cardNotes = (card.querySelector('.product-notes')?.textContent || '').toLowerCase();
 
+                // 1. Category filter (All, Men, Women, Unisex)
                 // 1. Gender/Category filter (Men, Women, Unisex)
                 const matchesCategory = (selectedCategory === 'all') || (cardCategory === selectedCategory);
 
@@ -2423,6 +2478,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     cardName.includes(searchQuery) || 
                     cardBrand.includes(searchQuery) || 
                     cardNotes.includes(searchQuery) ||
+                    cardCategory.includes(searchQuery);
                     cardCategory === searchQuery;
 
                 if (matchesCategory && matchesFamily && matchesSearch) {
@@ -2437,6 +2493,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update result count readout
             if (countDisplay) {
+                const catLabel = selectedCategory === 'all'
+                    ? 'luxury'
+                    : `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}'s luxury`;
+                countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> ${catLabel} fragrance${visibleCount === 1 ? '' : 's'}`;
                 const categoryLabel = selectedCategory !== 'all' ? ` (${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)})` : '';
                 countDisplay.innerHTML = `Showing <strong>${visibleCount}</strong> luxury fragrance${visibleCount === 1 ? '' : 's'}${categoryLabel}`;
             }
@@ -2463,7 +2523,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
             }
 
-            // Execute active sorting order on visible cards
+            syncActiveCategoryUI();
             sortCatalogCards();
         };
 
@@ -2501,6 +2561,28 @@ document.addEventListener('DOMContentLoaded', () => {
             // Re-append in sorted order without re-rendering DOM nodes
             currentCards.forEach(card => shopGrid.appendChild(card));
         };
+
+        // Category Tabs click listener
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                selectedCategory = (tab.getAttribute('data-category') || 'all').toLowerCase();
+                updateCatalog();
+            });
+        });
+
+        // Header / Footer / Mobile category links smooth in-page filter when already on Shop page
+        document.querySelectorAll('a[href*="category="]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href') || '';
+                const match = href.match(/category=([a-z]+)/i);
+                if (!match) return;
+                e.preventDefault();
+                selectedCategory = match[1].toLowerCase();
+                updateCatalog();
+                const catalogSec = document.getElementById('catalog');
+                if (catalogSec) catalogSec.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
 
         // Scent Family Chips click listener
         scentChips.forEach(chip => {
@@ -2565,6 +2647,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetAllFilters);
         if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
 
+        // URL Parameter initialization (?category=men|women|unisex, ?search=rose)
         // URL Parameter initialization (e.g. ?category=men or ?search=rose)
         const urlParams = new URLSearchParams(window.location.search);
         const paramCategory = (urlParams.get('category') || '').trim().toLowerCase();
@@ -2586,6 +2669,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 catalogSearchInput.value = paramSearch;
                 searchQuery = paramSearch.trim().toLowerCase();
             }
+            searchQuery = paramSearch.trim().toLowerCase();
+        }
+
+        if (selectedCategory !== 'all' || searchQuery) {
+            updateCatalog();
         }
 
         if (selectedCategory !== 'all' || searchQuery) {
