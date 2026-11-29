@@ -7,6 +7,11 @@
 (function () {
   "use strict";
 
+  if (!window.OMNISCENT_COLLECTIONS || !window.OmniscentCatalog ||
+      !window.OmniscentMemory || !window.OmniscentCart) {
+    return;
+  }
+
   const Catalog = window.OmniscentCatalog;
   const Memory = window.OmniscentMemory;
   const Cart = window.OmniscentCart;
@@ -79,7 +84,8 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    if (toggle && drawer) {
+    if (toggle && drawer && !toggle.dataset.sharedNavBound) {
+      toggle.dataset.sharedNavBound = "true";
       toggle.addEventListener("click", function () {
         const isOpen = drawer.classList.contains("open");
         toggle.setAttribute("aria-expanded", String(!isOpen));
@@ -1826,15 +1832,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const STORAGE_KEY_ITEMS = 'omniscent_cart_items';
     const STORAGE_KEY_COUNT = 'omniscent_cart_count';
 
+    const normalizeCartItems = (items) => items.map((item, index) => {
+        const productId = String(item.productId || item.id || item.name || `fragrance-${index}`);
+        const product = window.OmniscentCatalog && window.OmniscentCatalog.getProductById(productId);
+        const rawSize = String(item.size || (item.ml ? `${item.ml}ml` : '50ml'));
+        const sizeMl = parseInt(rawSize, 10);
+        const size = Number.isFinite(sizeMl) ? `${sizeMl}ml` : rawSize;
+        const image = item.img || item.image || (product && product.image) || '';
+        return {
+            ...item,
+            cartId: item.cartId || `${productId}-${size}`,
+            productId,
+            name: item.name || (product && product.name) || productId,
+            brand: item.brand || (product && product.brand) || 'OMNISCENT',
+            img: String(image).split('/').pop(),
+            size,
+            price: Number(item.price || item.unitPrice) ||
+                (product && sizeMl && window.OmniscentCatalog.getPriceForSize(product, sizeMl)) || 0,
+            qty: Math.max(1, Math.min(10, parseInt(item.qty || item.quantity, 10) || 1))
+        };
+    });
+
     /**
      * Safely load cart items array from localStorage
      * @returns {Array} Array of cart item objects
      */
     const getStoredCartItems = () => {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY_ITEMS);
-            const parsed = raw ? JSON.parse(raw) : [];
-            return Array.isArray(parsed) ? parsed : [];
+            return readCartItems() || [];
         } catch (e) {
             return [];
         }
@@ -1849,28 +1874,31 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!Array.isArray(items)) return 0;
         return items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
     };
-       Handles adding items, persisting bag & count in localStorage, animating
-       cart badge, and displaying luxury toast notification.
-       ========================================================================== */
     const CART_ITEMS_KEY = 'omniscent_cart_items';
     const CART_COUNT_KEY = 'omniscent_cart_count';
 
     const readCartItems = () => {
         try {
-            const raw = localStorage.getItem(CART_ITEMS_KEY);
+            let raw = localStorage.getItem(CART_ITEMS_KEY);
+            if (raw === null) raw = localStorage.getItem('omniscent_cart');
             if (raw === null) return null;
             const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [];
+            if (!Array.isArray(parsed)) return [];
+            const normalized = normalizeCartItems(parsed);
+            localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(normalized));
+            localStorage.removeItem('omniscent_cart');
+            return normalized;
         } catch (e) {
             return null;
         }
     };
 
     const writeCartItems = (items) => {
-        const totalCount = items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
+        const normalized = normalizeCartItems(Array.isArray(items) ? items : []);
+        const totalCount = normalized.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
         cartItemCount = totalCount;
         try {
-            localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(items));
+            localStorage.setItem(CART_ITEMS_KEY, JSON.stringify(normalized));
             localStorage.setItem(CART_COUNT_KEY, String(totalCount));
         } catch (e) {}
 
@@ -1995,81 +2023,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Expose globally so other pages/scripts can safely invoke it
     window.omniscentAddToCart = addProductToCartStorage;
     window.omniscentSyncBadge = syncCartBadge;
-    /**
-     * Add or merge a product item into persistent cart storage
-     * @param {Object} item
-     */
-    const addProductToBag = (item) => {
-        const current = readCartItems() || [];
-        const existingIndex = current.findIndex(
-            entry => entry.name === item.name && entry.size === item.size
-        );
-
-        if (existingIndex >= 0) {
-            current[existingIndex].qty = Math.min(20, (current[existingIndex].qty || 1) + (item.qty || 1));
-        } else {
-            current.push({
-                id: item.id || Date.now(),
-                name: item.name || 'Omniscent Fragrance',
-                brand: item.brand || 'Omniscent',
-                size: item.size || '50ml',
-                price: Number(item.price) || 24999,
-                img: item.img || 'product-signature-rose.png',
-                qty: item.qty || 1
-            });
-        }
-
-        writeCartItems(current);
-        if (cartCountElement) {
-            cartCountElement.classList.remove('bounce');
-            void cartCountElement.offsetWidth;
-            cartCountElement.classList.add('bounce');
-        }
-    };
-
-    /**
-     * Add or merge a product item into persistent cart storage
-     * @param {Object} item
-     */
-    const addProductToBag = (item) => {
-        const current = readCartItems() || [];
-        const existingIndex = current.findIndex(
-            entry => entry.name === item.name && entry.size === item.size
-        );
-
-        if (existingIndex >= 0) {
-            current[existingIndex].qty = Math.min(20, (current[existingIndex].qty || 1) + (item.qty || 1));
-        } else {
-            current.push({
-                id: item.id || Date.now(),
-                name: item.name || 'Omniscent Fragrance',
-                brand: item.brand || 'Omniscent',
-                size: item.size || '50ml',
-                price: Number(item.price) || 24999,
-                img: item.img || 'product-signature-rose.png',
-                qty: item.qty || 1
-            });
-        }
-
-        writeCartItems(current);
-        if (cartCountElement) {
-            cartCountElement.classList.remove('bounce');
-            void cartCountElement.offsetWidth;
-            cartCountElement.classList.add('bounce');
-        }
-    };
-
-    const parseNumericPrice = (priceText) => {
-        const digits = String(priceText || '').replace(/[^0-9]/g, '');
-        return parseInt(digits, 10) || 24999;
-    };
-
-    const extractImageFilename = (imgElement) => {
-        const src = imgElement ? (imgElement.getAttribute('src') || '') : '';
-        const parts = src.split('/');
-        return parts[parts.length - 1] || 'product-signature-rose.png';
-    };
-
     // Attach event listeners to all Add-to-Cart buttons in grids
     const bindAddToCartButtons = () => {
         const addToCartButtons = document.querySelectorAll('.btn-add-cart');
@@ -2106,11 +2059,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Extract brand
                 const dataBrand = productCard?.querySelector('.product-brand')?.textContent?.trim() || 'OMNISCENT';
-                const productBrand = productCard ? (productCard.querySelector('.product-brand')?.textContent?.trim() || 'Omniscent') : 'Omniscent';
-                const priceAttr = productCard ? productCard.getAttribute('data-price') : null;
-                const priceVal = priceAttr ? parseInt(priceAttr, 10) : parseNumericPrice(productCard?.querySelector('.product-price')?.textContent);
-                const imgName = extractImageFilename(productCard?.querySelector('.product-img'));
-
                 // Visual feedback on button
                 const originalHTML = button.innerHTML;
                 button.innerHTML = `
@@ -2138,15 +2086,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     qty:       1
                 });
 
-                addProductToBag({
-                    id: productCard?.getAttribute('data-id') || productCard?.getAttribute('data-product-id'),
-                    name: productName,
-                    brand: productBrand,
-                    size: '50ml',
-                    price: priceVal,
-                    img: imgName,
-                    qty: 1
-                });
                 showCartToast(productName);
             };
         });
@@ -2391,17 +2330,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.getElementById('navToggle');
     const mobileDrawer = document.getElementById('mobileNav') || document.getElementById('mobileDrawer');
 
-    if (navToggle && mobileDrawer) {
+    if (navToggle && mobileDrawer && !navToggle.dataset.sharedNavBound) {
+        navToggle.dataset.sharedNavBound = 'true';
         navToggle.addEventListener('click', () => {
             const isOpen = mobileDrawer.classList.contains('open');
-            navToggle.setAttribute('aria-expanded', !isOpen);
-            mobileDrawer.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(!isOpen));
+            mobileDrawer.setAttribute('aria-hidden', String(isOpen));
+            mobileDrawer.classList.toggle('open', !isOpen);
         });
 
         mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 mobileDrawer.classList.remove('open');
                 navToggle.setAttribute('aria-expanded', 'false');
+                mobileDrawer.setAttribute('aria-hidden', 'true');
             });
         });
     }
@@ -3071,17 +3013,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 qty:       currentQuantity
             });
 
-            const sizePrice = Math.round(currentModalProduct.price * currentMultiplier);
-
-            addProductToBag({
-                id: currentModalProduct.id,
-                name: currentModalProduct.name,
-                brand: currentModalProduct.brand,
-                size: selectedSize,
-                price: sizePrice,
-                img: currentModalProduct.img,
-                qty: currentQuantity
-            });
             showCartToast(`${currentModalProduct.name} (${selectedSize}) x${currentQuantity}`);
 
             // Visual feedback on modal CTA button
@@ -3156,27 +3087,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkoutWorkspace = document.getElementById('checkoutWorkspace');
 
     if (checkoutWorkspace) {
-        const SAMPLE_BAG_ITEMS = [
-            {
-                id: 1,
-                name: 'Signature Rose',
-                brand: 'Omniscent',
-                size: '50ml',
-                price: 28000,
-                img: 'product-signature-rose.png',
-                qty: 1
-            },
-            {
-                id: 2,
-                name: 'Bleu de Chanel',
-                brand: 'Chanel',
-                size: '50ml',
-                price: 24999,
-                img: 'product-bleu-chanel-hq.png',
-                qty: 1
-            }
-        ];
-
         const VOUCHER_CATALOG = {
             OMNI10: { type: 'percent', value: 10, label: '10% Off Fragrance Order' },
             ROSE2000: { type: 'fixed', value: 2000, label: 'Rs. 2,000 Off' },
@@ -3194,13 +3104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         })[ch]);
 
         // Load or seed bag items
-        let isPreviewBag = false;
-        let bagItems = readCartItems();
-        if (bagItems === null) {
-            bagItems = SAMPLE_BAG_ITEMS.map(item => ({ ...item }));
-            isPreviewBag = true;
-            writeCartItems(bagItems);
-        }
+        let bagItems = readCartItems() || [];
 
         const checkoutState = {
             currentStep: 1,
@@ -3230,8 +3134,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const summaryItemsList = document.getElementById('summaryItemsList');
         const summaryEmptyState = document.getElementById('summaryEmptyState');
-        const previewBagNotice = document.getElementById('previewBagNotice');
-        const restoreSampleBagBtn = document.getElementById('restoreSampleBagBtn');
         const summaryItemBadge = document.getElementById('summaryItemBadge');
         const summarySubtotalEl = document.getElementById('summarySubtotal');
         const summaryShippingEl = document.getElementById('summaryShipping');
@@ -3306,10 +3208,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const renderOrderSummary = () => {
             const totals = computeTotals();
 
-            if (previewBagNotice) {
-                previewBagNotice.style.display = (isPreviewBag && bagItems.length > 0) ? 'flex' : 'none';
-            }
-
             if (summaryItemBadge) {
                 summaryItemBadge.textContent = `${totals.totalQty} Item${totals.totalQty === 1 ? '' : 's'}`;
             }
@@ -3346,6 +3244,32 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     `).join('');
                 }
+
+                let savedOrders = [];
+                try {
+                    const rawOrders = localStorage.getItem('omniscent_orders');
+                    const parsedOrders = rawOrders ? JSON.parse(rawOrders) : [];
+                    if (Array.isArray(parsedOrders)) savedOrders = parsedOrders;
+                } catch (error) {
+                    savedOrders = [];
+                }
+                savedOrders.unshift({
+                    id: orderNum,
+                    date: new Date().toISOString().slice(0, 10),
+                    status: 'Processing',
+                    paymentMethod: payInfo.title,
+                    shippingAddress: `${s.streetAddress}${s.apartment ? ', ' + s.apartment : ''}, ${s.city}, ${s.province} ${s.postalCode}`,
+                    shippingCost: totals.shippingCost,
+                    discount: totals.discountAmount,
+                    items: bagItems.map(item => ({
+                        id: String(item.productId || item.id || item.name),
+                        name: item.name,
+                        size: item.size,
+                        qty: Number(item.qty) || 1,
+                        unitPrice: Number(item.price) || 0
+                    }))
+                });
+                localStorage.setItem('omniscent_orders', JSON.stringify(savedOrders));
             }
 
             if (summarySubtotalEl) summarySubtotalEl.textContent = formatCurrency(totals.subtotal);
@@ -3393,7 +3317,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const action = target.getAttribute('data-action');
                 if (Number.isNaN(idx) || !bagItems[idx]) return;
 
-                isPreviewBag = false;
                 if (action === 'inc') {
                     bagItems[idx].qty = Math.min(20, bagItems[idx].qty + 1);
                 } else if (action === 'dec') {
@@ -3406,18 +3329,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     bagItems.splice(idx, 1);
                 }
 
-                writeCartItems(bagItems);
-                renderOrderSummary();
-                if (checkoutState.currentStep === 3) {
-                    populateConfirmationReview();
-                }
-            });
-        }
-
-        if (restoreSampleBagBtn) {
-            restoreSampleBagBtn.addEventListener('click', () => {
-                bagItems = SAMPLE_BAG_ITEMS.map(item => ({ ...item }));
-                isPreviewBag = true;
                 writeCartItems(bagItems);
                 renderOrderSummary();
                 if (checkoutState.currentStep === 3) {
@@ -3862,7 +3773,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const totals = computeTotals();
                 const s = checkoutState.shipping;
                 const payInfo = getPaymentDisplayDetails();
-                const orderNum = `#OMN-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+                const orderNum = `OMN-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
                 const formattedDate = new Date().toLocaleDateString('en-US', {
                     month: 'short',
                     day: 'numeric',
@@ -3876,7 +3787,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 setText('tyCustomerName', s.fullName || 'Valued Guest');
                 setText('tyCustomerEmail', s.emailAddress || 'your inbox');
-                setText('tyOrderNumber', orderNum);
+                setText('tyOrderNumber', `#${orderNum}`);
                 setText('tyOrderDate', formattedDate);
                 setText('tyEstDelivery', checkoutState.deliveryTier === 'express' ? '1–2 Business Days' : '3–5 Business Days');
                 setText('tyPaymentMethod', payInfo.title);
