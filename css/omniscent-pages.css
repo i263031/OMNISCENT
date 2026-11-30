@@ -1116,3 +1116,10 @@ textarea {
 .footer-nav .footer-link.active {
   color: #C77A73 !important;
 }
+
+/* Left-align FAQ accordion containers under Frequently Asked Questions */
+.accordion-list {
+  max-width: 100% !important;
+  margin: 0 !important;
+  width: 100% !important;
+}

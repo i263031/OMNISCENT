@@ -1,4 +1,4 @@
-/**
+﻿/**
  * OMNISCENT — Shared Product Catalog, Store Data & LocalStorage State Manager
  * Used across Account (Page 13), Wishlist (Page 14), and Contact (Page 15).
  */
