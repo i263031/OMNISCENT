@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -26,30 +26,29 @@
         <div class="nav-container">
             
             <!-- Brand Logo & Name -->
-            <a href="01.  homepage.html" class="brand-logo" aria-label="Omniscent Homepage">
-                <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon">
+            <a href="index.html" class="brand-logo" aria-label="Omniscent Homepage">
+                <img src="images/logo.png" alt="Omniscent Emblem" class="brand-icon">
                 <span class="brand-name">OMNISCENT</span>
             </a>
 
             <!-- Central Navigation (Category Links & Dropdown) -->
             <nav class="nav-center" aria-label="Main Navigation">
-                <a href="02.  shop.html" class="nav-pill">
+                <a href="shop.html" class="nav-pill">
                     <span>Shop All</span>
                     <span class="dropdown-arrow">&#9662;</span>
                 </a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="02.  shop.html?category=men" class="nav-link">Men</a>
+                <a href="shop.html?category=men" class="nav-link">Men</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="02.  shop.html?category=women" class="nav-link">Women</a>
+                <a href="shop.html?category=women" class="nav-link">Women</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="#unisex" class="nav-link">Unisex</a>
+                <a href="shop.html?category=unisex" class="nav-link">Unisex</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="10.  about-us.html" class="nav-link">About Us</a>
-                <a href="02.  shop.html?category=unisex" class="nav-link">Unisex</a>
+                <a href="Pages/08.  scent-finder.html" class="nav-link">Scent Finder</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="09.  gift-sets.html" class="nav-link">Gift Sets</a>
+                <a href="Pages/09.  gift-sets.html" class="nav-link">Gift Sets</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="Pages/contact.html" class="nav-link">Contact</a>
             </nav>
 
             <!-- Right Actions (Search, Wishlist, Account & Shopping Cart with Counter) -->
@@ -65,14 +64,14 @@
                 </button>
 
                 <!-- Wishlist Link -->
-                <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+                <a href="Pages/wishlist.html" class="nav-action-btn" aria-label="Wishlist">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path>
                     </svg>
                 </a>
 
                 <!-- My Account Link -->
-                <a href="account.html" class="nav-action-btn" aria-label="My Account">
+                <a href="Pages/account.html" class="nav-action-btn" aria-label="My Account">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"></circle>
                         <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
@@ -80,7 +79,7 @@
                 </a>
 
                 <!-- Shopping Bag / Cart Button -->
-                <a href="11.  cart.html" class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping Bag">
+                <a href="Pages/11.  cart.html" class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping Bag">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -101,18 +100,20 @@
 
         <!-- Mobile Navigation Drawer -->
         <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
-            <a href="02.  shop.html" class="mobile-nav-link">Shop All</a>
-            <a href="02.  shop.html?category=men" class="mobile-nav-link">Men</a>
-            <a href="02.  shop.html?category=women" class="mobile-nav-link">Women</a>
-            <a href="02.  shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
-            <a href="09.  gift-sets.html" class="mobile-nav-link">Gift Sets</a>
-            <a href="wishlist.html" class="mobile-nav-link">Wishlist</a>
-            <a href="account.html" class="mobile-nav-link">My Account</a>
-            <a href="contact.html" class="mobile-nav-link">Contact Us</a>
-            <a href="12.  checkout-flow.html" class="mobile-nav-link">Checkout</a>
+            <a href="shop.html" class="mobile-nav-link">Shop All</a>
+            <a href="shop.html?category=men" class="mobile-nav-link">Men</a>
+            <a href="shop.html?category=women" class="mobile-nav-link">Women</a>
+            <a href="shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
+            <a href="Pages/06.  product-floral.html" class="mobile-nav-link">Signature Floral EDP</a>
+            <a href="Pages/07.  product-amber.html" class="mobile-nav-link">Woody Amber Extrait</a>
+            <a href="Pages/08.  scent-finder.html" class="mobile-nav-link">Scent Finder</a>
+            <a href="Pages/09.  gift-sets.html" class="mobile-nav-link">Gift Sets</a>
+            <a href="Pages/wishlist.html" class="mobile-nav-link">Wishlist</a>
+            <a href="Pages/account.html" class="mobile-nav-link">My Account</a>
+            <a href="Pages/contact.html" class="mobile-nav-link">Contact Us</a>
+            <a href="checkout.html" class="mobile-nav-link">Checkout</a>
             <a href="#bestsellers" class="mobile-nav-link">Best Sellers</a>
             <a href="#story" class="mobile-nav-link">Our Story</a>
-            <a href="10.  about-us.html" class="mobile-nav-link">About Us</a>
         </div>
     </header>
 
@@ -144,7 +145,7 @@
                         Discover luxury perfumes crafted to leave a lasting impression.
                     </p>
 
-                    <a href="02.  shop.html" class="btn-primary">
+                    <a href="shop.html" class="btn-primary">
                         <span>Explore Collection</span>
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                     </a>
@@ -164,7 +165,7 @@
                 <!-- Right Column: Visual Arch Composition -->
                 <div class="hero-visual">
                     <div class="hero-visual-frame">
-                        <img src="../images/carosal-1.jpeg" alt="Omniscent Signature Rose Perfume on Pedestal with Cherry Blossoms" class="hero-img">
+                        <img src="images/carosal-1.jpeg" alt="Omniscent Signature Rose Perfume on Pedestal with Cherry Blossoms" class="hero-img">
                         <!-- Luxury Star Sparkle Accent -->
                         <div class="hero-sparkle" aria-hidden="true">
                             <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -202,7 +203,7 @@
                     <!-- Product 1: Bleu de Chanel -->
                     <article class="product-card" data-product-id="1">
                         <div class="product-img-wrapper">
-                            <img src="../images/product-bleu-chanel-hq.png" alt="Bleu de Chanel Perfume Bottle" class="product-img" loading="lazy">
+                            <img src="images/product-bleu-chanel-hq.png" alt="Bleu de Chanel Perfume Bottle" class="product-img" loading="lazy">
                         </div>
                         <div class="product-info">
                             <div class="product-meta">
@@ -222,7 +223,7 @@
                     <!-- Product 2: Miss Dior -->
                     <article class="product-card" data-product-id="2">
                         <div class="product-img-wrapper">
-                            <img src="../images/product-miss-dior-hq.png" alt="Miss Dior Perfume Bottle with Floral Notes" class="product-img" loading="lazy">
+                            <img src="images/product-miss-dior-hq.png" alt="Miss Dior Perfume Bottle with Floral Notes" class="product-img" loading="lazy">
                         </div>
                         <div class="product-info">
                             <div class="product-meta">
@@ -242,7 +243,7 @@
                     <!-- Product 3: Sauvage Elixir -->
                     <article class="product-card" data-product-id="3">
                         <div class="product-img-wrapper">
-                            <img src="../images/product-sauvage-hq.png" alt="Sauvage Elixir Cologne Bottle" class="product-img" loading="lazy">
+                            <img src="images/product-sauvage-hq.png" alt="Sauvage Elixir Cologne Bottle" class="product-img" loading="lazy">
                         </div>
                         <div class="product-info">
                             <div class="product-meta">
@@ -262,7 +263,7 @@
                     <!-- Product 4: Si Eau de Parfum -->
                     <article class="product-card" data-product-id="4">
                         <div class="product-img-wrapper">
-                            <img src="../images/product-si-hq.png" alt="Si Eau de Parfum Fragrance Bottle" class="product-img" loading="lazy">
+                            <img src="images/product-si-hq.png" alt="Si Eau de Parfum Fragrance Bottle" class="product-img" loading="lazy">
                         </div>
                         <div class="product-info">
                             <div class="product-meta">
@@ -293,7 +294,7 @@
                 <!-- Left Column: Boutique Architecture Image with Arched Corner -->
                 <div class="story-visual">
                     <div class="story-image-wrap">
-                        <img src="../images/story-boutique-hq.png" alt="Omniscent Luxury Boutique Store Interior" loading="lazy">
+                        <img src="images/story-boutique-hq.png" alt="Omniscent Luxury Boutique Store Interior" loading="lazy">
                     </div>
                 </div>
 
@@ -365,7 +366,6 @@
                     </div>
 
                     <!-- Peeking Cherry Blossom Floral Branch Accent -->
-                    
                 </div>
 
             </div>
@@ -411,35 +411,38 @@
             
             <div class="footer-top">
                 <!-- Logo & Brand -->
-                <a href="01.  homepage.html" class="brand-logo" aria-label="Omniscent Homepage">
-                    <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon">
+                <a href="index.html" class="brand-logo" aria-label="Omniscent Homepage">
+                    <img src="images/logo.png" alt="Omniscent Emblem" class="brand-icon">
                     <span class="brand-name">OMNISCENT</span>
                 </a>
 
                 <!-- Footer Navigation -->
                 <nav class="footer-nav" aria-label="Footer Navigation">
-                    <a href="01.  homepage.html" class="footer-link active">Home</a>
+                    <a href="index.html" class="footer-link active">Home</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html" class="footer-link">Shop All</a>
+                    <a href="shop.html" class="footer-link">Shop All</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html?category=men" class="footer-link">Men</a>
+                    <a href="shop.html?category=men" class="footer-link">Men</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html?category=women" class="footer-link">Women</a>
+                    <a href="shop.html?category=women" class="footer-link">Women</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html?category=unisex" class="footer-link">Unisex</a>
+                    <a href="shop.html?category=unisex" class="footer-link">Unisex</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="09.  gift-sets.html" class="footer-link">Gift Sets</a>
+                    <a href="Pages/06.  product-floral.html" class="footer-link">Signature Floral</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="wishlist.html" class="footer-link">Wishlist</a>
+                    <a href="Pages/07.  product-amber.html" class="footer-link">Woody Amber</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="account.html" class="footer-link">My Account</a>
+                    <a href="Pages/08.  scent-finder.html" class="footer-link">Scent Finder</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="contact.html" class="footer-link">Contact</a>
+                    <a href="Pages/09.  gift-sets.html" class="footer-link">Gift Sets</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="#unisex" class="footer-link">Unisex</a>
+                    <a href="Pages/wishlist.html" class="footer-link">Wishlist</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="10.  about-us.html" class="footer-link">About Us</a>
-                    <a href="12.  checkout-flow.html" class="footer-link">Checkout</a>
+                    <a href="Pages/account.html" class="footer-link">My Account</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="Pages/contact.html" class="footer-link">Contact</a>
+                    <span class="footer-divider" aria-hidden="true">|</span>
+                    <a href="checkout.html" class="footer-link">Checkout</a>
                 </nav>
 
                 <!-- Social Media Channels -->
@@ -526,14 +529,15 @@
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
         <span class="toast-msg">Added <strong id="toastProductName">Perfume</strong> to your bag!</span>
-        <a href="11.  cart.html" class="toast-link">View Bag</a>
+        <a href="Pages/11.  cart.html" class="toast-link">View Bag</a>
+        <a href="checkout.html" class="toast-link">View Bag</a>
     </div>
 
 
     <!-- =======================================================================
          EXTERNAL JAVASCRIPT LINK (JS)
          ======================================================================= -->
-    <script src="../js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>
