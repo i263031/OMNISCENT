@@ -268,9 +268,10 @@
   ];
 
   var DEFAULT_WISHLIST = [
-    { productId: 'miss-dior', size: '100ml', addedAt: '2026-11-24T10:15:00Z' },
-    { productId: 'bleu-de-chanel', size: '100ml', addedAt: '2026-11-21T16:40:00Z' },
-    { productId: 'velvet-rose', size: '50ml', addedAt: '2026-11-18T12:05:00Z' }
+    { productId: 'bleu-de-chanel', size: '100ml', addedAt: '2026-11-24T10:15:00Z' },
+    { productId: 'miss-dior', size: '100ml', addedAt: '2026-11-23T14:20:00Z' },
+    { productId: 'sauvage-elixir', size: '100ml', addedAt: '2026-11-22T09:30:00Z' },
+    { productId: 'si-edp', size: '100ml', addedAt: '2026-11-21T16:40:00Z' }
   ];
 
   function load(key, fallback) {
