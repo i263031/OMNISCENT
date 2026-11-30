@@ -52,7 +52,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
     :root {
         --nav-height: 74px;
     }

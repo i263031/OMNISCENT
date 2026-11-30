@@ -451,7 +451,7 @@ input {
 }
 
 .nav-toggle {
-    display: none;
+    display: flex;
     flex-direction: column;
     gap: 5px;
     width: 26px;
@@ -2786,7 +2786,16 @@ input {
     }
 }
 
-@media (max-width: 1335px) {
+@media (max-width: 1200px) {
+    .nav-center {
+        gap: 0.65rem;
+    }
+    .nav-link, .nav-pill {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 640px) {
     .nav-container {
         grid-template-columns: 1fr auto;
         padding: 0.5rem 1.5rem;
@@ -5284,6 +5293,15 @@ input {
     }
 }
 
+@media (max-width: 1200px) {
+    .nav-center {
+        gap: 0.65rem;
+    }
+    .nav-link, .nav-pill {
+        font-size: 0.85rem;
+    }
+}
+
 @media (max-width: 640px) {
     .checkout-card,
     .order-summary-card,
@@ -6450,6 +6468,15 @@ input {
 
     .thankyou-receipt-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1200px) {
+    .nav-center {
+        gap: 0.65rem;
+    }
+    .nav-link, .nav-pill {
+        font-size: 0.85rem;
     }
 }
 

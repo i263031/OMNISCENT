@@ -167,6 +167,7 @@
     deleteSampleRequest: deleteSampleRequest
   };
 })(window);
+/*
  * OMNISCENT — Page 14: Wishlist & Saved Scents Logic
  * Supports dynamic rendering from localStorage, category filter, sort, search,
  * 50ml/100ml bottle size toggle, notes modal, move-to-cart, undo on remove,
