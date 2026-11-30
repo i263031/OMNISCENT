@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.getElementById('navToggle');
     const mobileNav = document.getElementById('mobileNav');
 
-    if (navToggle && mobileNav && !navToggle.dataset.aboutNavBound) {
+    if (navToggle && mobileNav && !navToggle.dataset.sharedNavBound && !navToggle.dataset.aboutNavBound) {
         navToggle.dataset.aboutNavBound = 'true';
 
         navToggle.addEventListener('click', () => {

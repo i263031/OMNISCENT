@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Mobile Navigation Drawer Toggle (guards against duplicate binding)
     const navToggle = document.getElementById('navToggle');
     const mobileNav = document.getElementById('mobileNav');
-    if (navToggle && mobileNav && !navToggle.dataset.giftNavBound) {
+    if (navToggle && mobileNav && !navToggle.dataset.sharedNavBound && !navToggle.dataset.giftNavBound) {
         navToggle.dataset.giftNavBound = 'true';
         navToggle.addEventListener('click', () => {
             const isOpen = mobileNav.classList.toggle('open');
@@ -103,26 +103,35 @@ document.addEventListener('DOMContentLoaded', () => {
             const id = btn.dataset.id || `gift-${product.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
             const img = btn.dataset.img || 'gift-signature-box.jpg';
 
-            const currentBag = readBag();
-            const existingIndex = currentBag.findIndex(
-                (entry) => entry.name === product && entry.size === 'Gift Box'
-            );
-
-            if (existingIndex >= 0) {
-                currentBag[existingIndex].qty = Math.min(20, (currentBag[existingIndex].qty || 1) + 1);
-            } else {
-                currentBag.push({
-                    id,
+            if (typeof window.omniscentAddToCart === 'function') {
+                window.omniscentAddToCart({
+                    productId: id,
                     name: product,
                     brand: 'Omniscent Gift Set',
+                    img: img,
                     size: 'Gift Box',
-                    price,
-                    img,
+                    price: price,
                     qty: 1
                 });
+            } else {
+                const currentBag = readBag();
+                const existing = currentBag.find((entry) => entry.productId === id && entry.size === 'Gift Box');
+                if (existing) {
+                    existing.qty = Math.min(10, (existing.qty || 1) + 1);
+                } else {
+                    currentBag.push({
+                        cartId: `${id}-Gift Box`,
+                        productId: id,
+                        name: product,
+                        brand: 'Omniscent Gift Set',
+                        size: 'Gift Box',
+                        price,
+                        img,
+                        qty: 1
+                    });
+                }
+                writeBag(currentBag);
             }
-
-            writeBag(currentBag);
 
             // Button visual feedback
             const originalText = btn.textContent;
@@ -133,22 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.textContent = originalText;
                 btn.classList.remove('is-added');
             }, 1300);
-
-            // Reuse shared #cartToast if present
-            // Add complete gift product to cart storage and sync badge
-            if (typeof window.omniscentAddToCart === 'function') {
-                const price = parseFloat(btn.dataset.price) || 650;
-                const prodId = 'gift-' + product.toLowerCase().replace(/[^a-z0-9]/g, '-');
-                window.omniscentAddToCart({
-                    productId: prodId,
-                    name: product,
-                    brand: 'OMNISCENT',
-                    img: 'hero-perfume-hq.png',
-                    size: 'Curated Set',
-                    price: price,
-                    qty: 1
-                });
-            }
 
             // Try to reuse homepage toast if present
             const toastEl = document.getElementById('cartToast');
