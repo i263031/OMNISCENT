@@ -1123,3 +1123,65 @@ textarea {
   margin: 0 !important;
   width: 100% !important;
 }
+
+/* Wishlist Collection Summary & Estimated Total text color black */
+.summary-box .section-heading,
+.summary-total,
+.summary-total span,
+.summary-total strong {
+  color: #000000 !important;
+}
+
+/* Wishlist search input with search icon */
+.search-input-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.search-input-wrapper .search-icon {
+  position: absolute;
+  left: 0.75rem;
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-input-wrapper input[type="search"] {
+  padding-left: 2.2rem !important;
+}
+
+/* Perfume card container: borderless image container extending to edges */
+.scent-card {
+  padding: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+.scent-card .scent-thumb {
+  border-radius: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3.2 !important;
+}
+
+.scent-card .scent-thumb svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.scent-card .scent-thumb svg rect[rx="20"] {
+  rx: 0 !important;
+}
+
+.scent-card > *:not(.scent-thumb) {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.scent-card > *:last-child {
+  margin-bottom: 1rem !important;
+}
