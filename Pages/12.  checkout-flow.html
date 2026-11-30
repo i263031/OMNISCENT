@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="checkout-page">
 
@@ -26,27 +26,30 @@
         <div class="nav-container">
             
             <!-- Brand Logo & Name -->
-            <a href="01.  homepage.html" class="brand-logo" aria-label="Omniscent Homepage">
-                <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon">
+            <a href="index.html" class="brand-logo" aria-label="Omniscent Homepage">
+                <img src="images/logo.png" alt="Omniscent Emblem" class="brand-icon">
                 <span class="brand-name">OMNISCENT</span>
             </a>
 
             <!-- Central Navigation -->
             <nav class="nav-center" aria-label="Main Navigation">
-                <a href="02.  shop.html" class="nav-pill">
+                <a href="shop.html" class="nav-pill">
                     <span>Shop All</span>
                     <span class="dropdown-arrow">&#9662;</span>
                 </a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="02.  shop.html?category=men" class="nav-link">Men</a>
+                <a href="shop.html?category=men" class="nav-link">Men</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="02.  shop.html?category=women" class="nav-link">Women</a>
+                <a href="shop.html?category=women" class="nav-link">Women</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="02.  shop.html?category=unisex" class="nav-link">Unisex</a>
+                <a href="shop.html?category=unisex" class="nav-link">Unisex</a>
+            </nav>
+
+            <!-- Right Actions (Search & Shopping Bag with Counter) -->
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="09.  gift-sets.html" class="nav-link">Gift Sets</a>
+                <a href="Pages/09.  gift-sets.html" class="nav-link">Gift Sets</a>
                 <span class="nav-divider" aria-hidden="true">|</span>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="Pages/contact.html" class="nav-link">Contact</a>
             </nav>
 
             <!-- Right Actions (Search, Wishlist, Account & Shopping Bag with Counter) -->
@@ -61,15 +64,16 @@
                     </svg>
                 </button>
 
+                <!-- Shopping Bag / Cart Button -->
                 <!-- Wishlist Link -->
-                <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+                <a href="Pages/wishlist.html" class="nav-action-btn" aria-label="Wishlist">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path>
                     </svg>
                 </a>
 
                 <!-- My Account Link -->
-                <a href="account.html" class="nav-action-btn" aria-label="My Account">
+                <a href="Pages/account.html" class="nav-action-btn" aria-label="My Account">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"></circle>
                         <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
@@ -77,7 +81,7 @@
                 </a>
 
                 <!-- Shopping Bag / Cart Button -->
-                <a href="12.  checkout-flow.html" class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping Bag & Checkout">
+                <a href="checkout.html" class="nav-action-btn cart-btn" id="cartBtn" aria-label="Shopping Bag & Checkout">
                     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -97,16 +101,16 @@
 
         <!-- Mobile Navigation Drawer -->
         <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
-            <a href="01.  homepage.html" class="mobile-nav-link">&larr; Back to Home</a>
-            <a href="02.  shop.html" class="mobile-nav-link">Shop All</a>
-            <a href="02.  shop.html?category=men" class="mobile-nav-link">Men</a>
-            <a href="02.  shop.html?category=women" class="mobile-nav-link">Women</a>
-            <a href="02.  shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
-            <a href="09.  gift-sets.html" class="mobile-nav-link">Gift Sets</a>
-            <a href="wishlist.html" class="mobile-nav-link">Wishlist</a>
-            <a href="account.html" class="mobile-nav-link">My Account</a>
-            <a href="contact.html" class="mobile-nav-link">Contact Us</a>
-            <a href="12.  checkout-flow.html" class="mobile-nav-link active">Checkout</a>
+            <a href="index.html" class="mobile-nav-link">&larr; Back to Home</a>
+            <a href="shop.html" class="mobile-nav-link">Shop All</a>
+            <a href="shop.html?category=men" class="mobile-nav-link">Men</a>
+            <a href="shop.html?category=women" class="mobile-nav-link">Women</a>
+            <a href="shop.html?category=unisex" class="mobile-nav-link">Unisex</a>
+            <a href="Pages/09.  gift-sets.html" class="mobile-nav-link">Gift Sets</a>
+            <a href="Pages/wishlist.html" class="mobile-nav-link">Wishlist</a>
+            <a href="Pages/account.html" class="mobile-nav-link">My Account</a>
+            <a href="Pages/contact.html" class="mobile-nav-link">Contact Us</a>
+            <a href="checkout.html" class="mobile-nav-link active">Checkout</a>
         </div>
     </header>
 
@@ -120,9 +124,9 @@
         <section class="checkout-hero-section">
             <div class="container">
                 <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-                    <a href="01.  homepage.html" class="breadcrumb-link">&larr; Home</a>
+                    <a href="index.html" class="breadcrumb-link">&larr; Home</a>
                     <span class="breadcrumb-separator" aria-hidden="true">/</span>
-                    <a href="02.  shop.html" class="breadcrumb-link">Shop All</a>
+                    <a href="shop.html" class="breadcrumb-link">Shop All</a>
                     <span class="breadcrumb-separator" aria-hidden="true">/</span>
                     <span class="breadcrumb-current">Checkout</span>
                 </nav>
@@ -390,6 +394,7 @@
                                                 <span class="payment-pill-tag instant">Instant</span>
                                             </div>
 
+                                            <!-- Online Payment Sub-Options -->
                                             <!-- Online Payment Sub-Options (Shown when Online Payment is selected) -->
                                             <div class="payment-option-details online-panel" id="onlinePaymentPanel" style="display: none;">
                                                 <div class="online-subtabs" role="tablist" aria-label="Online payment channels">
@@ -533,11 +538,6 @@
                                 <span class="summary-badge" id="summaryItemBadge">0 Items</span>
                             </div>
 
-                            <div class="preview-bag-notice" id="previewBagNotice" style="display: none;">
-                                <span>Curated sample bag loaded for checkout preview.</span>
-                                <a href="02.  shop.html">Add from Shop</a>
-                            </div>
-
                             <!-- Bag Items List -->
                             <div class="summary-items-list" id="summaryItemsList"></div>
 
@@ -545,8 +545,7 @@
                             <div class="summary-empty-state" id="summaryEmptyState" style="display: none;">
                                 <p>Your fragrance bag is currently empty.</p>
                                 <div class="summary-empty-actions">
-                                    <a href="02.  shop.html" class="btn-secondary">Browse Collection</a>
-                                    <button type="button" class="btn-restore-bag" id="restoreSampleBagBtn">Load Sample Bag</button>
+                                    <a href="shop.html" class="btn-secondary">Browse Collection</a>
                                 </div>
                             </div>
 
@@ -677,11 +676,11 @@
 
                     <div class="thankyou-actions">
                         <button type="button" class="btn-secondary" id="printOrderBtn">Print Receipt</button>
-                        <a href="02.  shop.html" class="btn-primary">
+                        <a href="shop.html" class="btn-primary">
                             <span>Continue Shopping</span>
                             <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                         </a>
-                        <a href="01.  homepage.html" class="btn-text-link">Return to Homepage</a>
+                        <a href="index.html" class="btn-text-link">Return to Homepage</a>
                     </div>
                 </section>
 
@@ -699,32 +698,32 @@
             
             <div class="footer-top">
                 <!-- Logo & Brand -->
-                <a href="01.  homepage.html" class="brand-logo" aria-label="Omniscent Homepage">
-                    <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon">
+                <a href="index.html" class="brand-logo" aria-label="Omniscent Homepage">
+                    <img src="images/logo.png" alt="Omniscent Emblem" class="brand-icon">
                     <span class="brand-name">OMNISCENT</span>
                 </a>
 
                 <!-- Footer Navigation -->
                 <nav class="footer-nav" aria-label="Footer Navigation">
-                    <a href="01.  homepage.html" class="footer-link">Home</a>
+                    <a href="index.html" class="footer-link">Home</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html" class="footer-link">Shop All</a>
+                    <a href="shop.html" class="footer-link">Shop All</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html?category=men" class="footer-link">Men</a>
+                    <a href="shop.html?category=men" class="footer-link">Men</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html?category=women" class="footer-link">Women</a>
+                    <a href="shop.html?category=women" class="footer-link">Women</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="02.  shop.html?category=unisex" class="footer-link">Unisex</a>
+                    <a href="shop.html?category=unisex" class="footer-link">Unisex</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="09.  gift-sets.html" class="footer-link">Gift Sets</a>
+                    <a href="Pages/09.  gift-sets.html" class="footer-link">Gift Sets</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="wishlist.html" class="footer-link">Wishlist</a>
+                    <a href="Pages/wishlist.html" class="footer-link">Wishlist</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="account.html" class="footer-link">My Account</a>
+                    <a href="Pages/account.html" class="footer-link">My Account</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="contact.html" class="footer-link">Contact</a>
+                    <a href="Pages/contact.html" class="footer-link">Contact</a>
                     <span class="footer-divider" aria-hidden="true">|</span>
-                    <a href="12.  checkout-flow.html" class="footer-link active">Checkout</a>
+                    <a href="checkout.html" class="footer-link active">Checkout</a>
                 </nav>
 
                 <!-- Social Media Channels -->
@@ -792,7 +791,7 @@
     <!-- =======================================================================
          5. SCRIPTS
          ======================================================================= -->
-    <script src="../js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

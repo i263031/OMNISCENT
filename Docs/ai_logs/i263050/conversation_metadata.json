@@ -1,0 +1,166 @@
+{
+  "conversations": {
+    "0647b026-c077-4a03-aef4-18a4624891bc": {
+      "summary": {
+        "ID": "0647b026-c077-4a03-aef4-18a4624891bc",
+        "Title": "OMNISCENT Project Structure Inspection",
+        "Preview": "Do not modify any files. Check whether I can use the current model and inspect the OMNISCENT project structure.",
+        "NumSteps": 34,
+        "Loaded": true,
+        "UpdatedAt": "2026-11-29T10:15:10.771141Z",
+        "WorkspaceURIs": [
+          "file:///C:/Users/Rabbi/Documents/GitHub/OMNISCENT"
+        ],
+        "AppDataDir": "antigravity-cli",
+        "ProjectID": "default-cli-project",
+        "AgentName": "",
+        "GroupID": "",
+        "Internal": false,
+        "Cloud": false,
+        "CloudProject": {
+          "ID": "",
+          "Name": ""
+        },
+        "PermissionPreset": 0,
+        "AgentMode": 0
+      },
+      "is_internal": false,
+      "last_modified_time": "2026-11-29T13:15:54.9832177+03:00"
+    },
+    "43c972a5-9e10-4622-b7ba-ad04c998c76c": {
+      "summary": {
+        "ID": "43c972a5-9e10-4622-b7ba-ad04c998c76c",
+        "Title": "Omniscent Gift Sets Hero Section",
+        "Preview": "This attached image is my hand-drawn paper prototype for Page 09: Gift Sets \u0026 Discovery Kits of the OMNISCENT website.",
+        "NumSteps": 171,
+        "Loaded": true,
+        "UpdatedAt": "2026-11-28T08:12:42.1002836Z",
+        "WorkspaceURIs": [
+          "file:///C:/Users/Rabbi/Documents/GitHub/OMNISCENT"
+        ],
+        "AppDataDir": "antigravity-cli",
+        "ProjectID": "default-cli-project",
+        "AgentName": "",
+        "GroupID": "",
+        "Internal": false,
+        "Cloud": false,
+        "CloudProject": {
+          "ID": "",
+          "Name": ""
+        },
+        "PermissionPreset": 0,
+        "AgentMode": 0
+      },
+      "is_internal": false,
+      "last_modified_time": "2026-11-28T11:13:12.1162738+03:00"
+    },
+    "6cb02710-c832-4461-bbc3-cbf96edb787f": {
+      "summary": {
+        "ID": "6cb02710-c832-4461-bbc3-cbf96edb787f",
+        "Title": "Gift Sets Page HTML Structure",
+        "Preview": "I am starting my work on Page 09 – Gift Sets \u0026 Discovery Kits.",
+        "NumSteps": 88,
+        "Loaded": true,
+        "UpdatedAt": "2026-11-27T07:48:26.314456Z",
+        "WorkspaceURIs": [
+          "file:///C:/Users/Rabbi/Documents/GitHub/OMNISCENT"
+        ],
+        "AppDataDir": "antigravity-cli",
+        "ProjectID": "default-cli-project",
+        "AgentName": "",
+        "GroupID": "",
+        "Internal": false,
+        "Cloud": false,
+        "CloudProject": {
+          "ID": "",
+          "Name": ""
+        },
+        "PermissionPreset": 0,
+        "AgentMode": 0
+      },
+      "is_internal": false,
+      "last_modified_time": "2026-11-27T10:48:59.4825474+03:00"
+    },
+    "7137ee2d-f5af-4280-b424-8daceb3c502b": {
+      "summary": {
+        "ID": "7137ee2d-f5af-4280-b424-8daceb3c502b",
+        "Title": "OMNISCENT Cart Page Implementation",
+        "Preview": "I need to create Page 11 — Cart / Shopping Bag for my OMNISCENT perfume website.",
+        "NumSteps": 10,
+        "Loaded": true,
+        "UpdatedAt": "2026-11-29T06:49:46.198366Z",
+        "WorkspaceURIs": [
+          "file:///C:/Users/Rabbi/Documents/GitHub/OMNISCENT"
+        ],
+        "AppDataDir": "antigravity-cli",
+        "ProjectID": "default-cli-project",
+        "AgentName": "",
+        "GroupID": "",
+        "Internal": false,
+        "Cloud": false,
+        "CloudProject": {
+          "ID": "",
+          "Name": ""
+        },
+        "PermissionPreset": 0,
+        "AgentMode": 0
+      },
+      "is_internal": false,
+      "last_modified_time": "2026-11-29T09:50:16.4750631+03:00"
+    },
+    "c2c7731c-d04e-4eed-a4d4-2a273622409f": {
+      "summary": {
+        "ID": "c2c7731c-d04e-4eed-a4d4-2a273622409f",
+        "Title": "OMNISCENT Website Project Structure Inspection",
+        "Preview": "I am working on the OMNISCENT perfume and frence website for my university project. My assigned pages are 9.Gift sets and discovery kits   2. About us /Our Heritage  3. Cart/Bag .First inspect the entire existing project folder. and identify -1.The homepage HTML and Javascript files .2. The existing website colours,fonts and design style 3.The header,footer and navigation structure 4.Existing product images and assests  5. How the current images are connected. Do not create ,edit ,delete or modi",
+        "NumSteps": 25,
+        "Loaded": true,
+        "UpdatedAt": "2026-11-27T07:09:51.6720968Z",
+        "WorkspaceURIs": [
+          "file:///C:/Users/Rabbi/Documents/GitHub/OMNISCENT"
+        ],
+        "AppDataDir": "antigravity-cli",
+        "ProjectID": "default-cli-project",
+        "AgentName": "",
+        "GroupID": "",
+        "Internal": false,
+        "Cloud": false,
+        "CloudProject": {
+          "ID": "",
+          "Name": ""
+        },
+        "PermissionPreset": 0,
+        "AgentMode": 0
+      },
+      "is_internal": false,
+      "last_modified_time": "2026-11-27T10:10:28.9633005+03:00"
+    },
+    "c63b0470-5198-4811-aa02-10508bea4646": {
+      "summary": {
+        "ID": "c63b0470-5198-4811-aa02-10508bea4646",
+        "Title": "OMNISCENT Page 11 Cart Implementation",
+        "Preview": "Hello, are you ready to continue the OMNISCENT Page 11 Cart implementation?",
+        "NumSteps": 388,
+        "Loaded": true,
+        "UpdatedAt": "2026-11-29T09:09:40.4191539Z",
+        "WorkspaceURIs": [
+          "file:///C:/Users/Rabbi/Documents/GitHub/OMNISCENT"
+        ],
+        "AppDataDir": "antigravity-cli",
+        "ProjectID": "default-cli-project",
+        "AgentName": "",
+        "GroupID": "",
+        "Internal": false,
+        "Cloud": false,
+        "CloudProject": {
+          "ID": "",
+          "Name": ""
+        },
+        "PermissionPreset": 0,
+        "AgentMode": 0
+      },
+      "is_internal": false,
+      "last_modified_time": "2026-11-29T12:10:10.5135007+03:00"
+    }
+  }
+}
