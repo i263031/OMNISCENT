@@ -1,13 +1,13 @@
 /**
  * OMNISCENT — Shopping Bag & Pricing Logic Engine (Rs.)
- * Persists cart items in localStorage (`omniscent_cart`) and syncs `omniscent_cart_count`
+ * Persists cart items in localStorage (`omniscent_cart_items`) and syncs `omniscent_cart_count`
  * so the header badge remains consistent with the homepage and shop.html.
  */
 
 (function (global) {
   "use strict";
 
-  const CART_KEY = "omniscent_cart";
+  const CART_KEY = "omniscent_cart_items";
   const CART_COUNT_KEY = "omniscent_cart_count";
   const PROMO_KEY = "omniscent_promo";
   const FREE_SHIPPING_THRESHOLD = 25000;
@@ -38,13 +38,42 @@
 
   function getCart() {
     const items = global.OmniscentMemory.readStorage(CART_KEY, []);
-    return Array.isArray(items) ? items : [];
+    if (!Array.isArray(items)) return [];
+    return items.filter(function (line) {
+      return line && typeof line === "object";
+    }).map(function (line) {
+      const ml = Number(line.ml) || parseInt(line.size, 10) || 50;
+      const quantity = Number(line.quantity) || Number(line.qty) || 1;
+      return Object.assign({}, line, {
+        productId: line.productId || line.id,
+        ml: ml,
+        quantity: quantity
+      });
+    });
   }
 
   function saveCart(items) {
-    global.OmniscentMemory.writeStorage(CART_KEY, items);
-    const totalCount = items.reduce(function (sum, line) {
-      return sum + (Number(line.quantity) || 0);
+    const savedItems = items.map(function (line) {
+      const product = global.OmniscentCatalog.getProductById(line.productId);
+      const ml = Number(line.ml) || parseInt(line.size, 10) || 50;
+      const quantity = Number(line.quantity) || Number(line.qty) || 1;
+      const image = line.img || (product && product.image) || "";
+      return Object.assign({}, line, {
+        cartId: line.cartId || line.productId + "-" + ml + "ml",
+        productId: line.productId,
+        name: line.name || (product && product.name) || "Fragrance",
+        brand: line.brand || (product && product.brand) || "OMNISCENT",
+        img: image.split("/").pop(),
+        size: ml + "ml",
+        price: Number(line.price) || (product && global.OmniscentCatalog.getPriceForSize(product, ml)) || 0,
+        qty: quantity,
+        ml: ml,
+        quantity: quantity
+      });
+    });
+    global.OmniscentMemory.writeStorage(CART_KEY, savedItems);
+    const totalCount = savedItems.reduce(function (sum, line) {
+      return sum + (Number(line.qty) || 0);
     }, 0);
     try {
       global.localStorage.setItem(CART_COUNT_KEY, String(totalCount));
@@ -92,7 +121,15 @@
     if (existing) {
       existing.quantity = newQty;
     } else {
-      cart.push({ productId: productId, ml: sizeMl, quantity: qty });
+      cart.push({
+        productId: productId,
+        ml: sizeMl,
+        quantity: qty,
+        name: product.name,
+        brand: product.brand,
+        price: global.OmniscentCatalog.getPriceForSize(product, sizeMl),
+        img: product.image
+      });
     }
 
     saveCart(cart);
@@ -113,7 +150,7 @@
 
     const cart = getCart().map(function (line) {
       if (line.productId === productId && Number(line.ml) === Number(ml)) {
-        return { productId: line.productId, ml: line.ml, quantity: qty };
+        return Object.assign({}, line, { quantity: qty, qty: qty });
       }
       return line;
     });
@@ -253,6 +290,7 @@
     calculateSummary: calculateSummary
   };
 })(window);
+/*
  * ==========================================================================
  * OMNISCENT — Page 11: Shopping Bag / Cart
  * Script: js/cart.js
@@ -345,9 +383,27 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     const loadCart = () => {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY_ITEMS);
+            let raw = localStorage.getItem(STORAGE_KEY_ITEMS);
+            if (raw === null) raw = localStorage.getItem('omniscent_cart');
             const parsed = raw ? JSON.parse(raw) : [];
-            cartItems = Array.isArray(parsed) ? parsed.filter(i => i && typeof i === 'object') : [];
+            cartItems = Array.isArray(parsed) ? parsed.filter(i => i && typeof i === 'object').map(item => {
+                const productId = String(item.productId || item.id || item.name || '');
+                const size = String(item.size || ((Number(item.ml) || 50) + 'ml')).replace(/\s+/g, '');
+                const qty = Math.max(1, Math.min(MAX_QTY, parseInt(item.qty || item.quantity, 10) || 1));
+                return {
+                    ...item,
+                    cartId: item.cartId || productId + '-' + size,
+                    productId: productId,
+                    name: item.name || productId || 'Fragrance',
+                    brand: item.brand || 'OMNISCENT',
+                    img: String(item.img || item.image || '').split('/').pop(),
+                    size: size,
+                    price: Number(item.price || item.unitPrice) || 0,
+                    qty: qty
+                };
+            }) : [];
+            localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(cartItems));
+            localStorage.removeItem('omniscent_cart');
         } catch (e) {
             cartItems = [];
         }
@@ -625,42 +681,11 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================================================== */
     if (checkoutBtn) {
         checkoutBtn.addEventListener('click', () => {
-
-            // Validate cart is not empty
             if (cartItems.length === 0) {
                 showStatus('Your bag is empty. Add some fragrances first!', 'error');
                 return;
             }
-
-            // Capture final total BEFORE clearing the cart
-            const finalTotal = calcTotals();
-
-            // Show confirmed screen
-            if (confirmedTotal) {
-                confirmedTotal.textContent = formatPrice(finalTotal);
-            }
-
-            // Animate cart section out
-            if (cartSection) {
-                cartSection.style.transition = 'opacity 0.3s ease';
-                cartSection.style.opacity    = '0';
-                setTimeout(() => {
-                    cartSection.style.display = 'none';
-                    if (cartConfirmedSection) {
-                        cartConfirmedSection.removeAttribute('hidden');
-                        cartConfirmedSection.style.opacity = '0';
-                        cartConfirmedSection.style.transition = 'opacity 0.4s ease';
-                        // Force reflow then fade in
-                        void cartConfirmedSection.offsetHeight;
-                        cartConfirmedSection.style.opacity = '1';
-                        cartConfirmedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }, 310);
-            }
-
-            // Clear the cart from state and localStorage
-            cartItems = [];
-            saveCart();
+            window.location.href = '12.  checkout-flow.html';
         });
     }
 
@@ -697,7 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (existing) {
             // Merge quantities, clamped to MAX_QTY
-            existing.qty = Math.min(existing.qty + item.qty, MAX_QTY);
+            existing.qty = Math.min(existing.qty + (parseInt(item.qty, 10) || 1), MAX_QTY);
         } else {
             cartItems.push({
                 cartId,
@@ -707,7 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 img:       item.img,
                 size:      item.size,
                 price:     item.price,
-                qty:       Math.min(item.qty, MAX_QTY)
+                qty:      Math.min(parseInt(item.qty, 10) || 1, MAX_QTY)
             });
         }
 
@@ -745,7 +770,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile navigation drawer toggle
     const navToggle = document.getElementById('navToggle');
     const mobileNav = document.getElementById('mobileNav');
-    if (navToggle && mobileNav && !navToggle.dataset.cartNavBound) {
+    if (navToggle && mobileNav && !navToggle.dataset.sharedNavBound) {
+        navToggle.dataset.sharedNavBound = 'true';
         navToggle.dataset.cartNavBound = 'true';
         navToggle.addEventListener('click', () => {
             const isOpen = mobileNav.classList.toggle('open');
