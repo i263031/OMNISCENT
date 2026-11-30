@@ -160,8 +160,8 @@
           setError('contact-email', 'err-contact-email', '');
         }
 
-        if (orderId && !/^OMN-\d{4}$/.test(orderId)) {
-          setError('contact-order-id', 'err-contact-order', 'Order ID should follow format OMN-1234 (or leave blank).');
+        if (orderId && !/^OMN-\d{4}(?:-\d{4})?$/.test(orderId)) {
+          setError('contact-order-id', 'err-contact-order', 'Enter a valid Omniscent order ID (for example OMN-2618 or OMN-2026-1234), or leave blank.');
           valid = false;
         } else {
           setError('contact-order-id', 'err-contact-order', '');

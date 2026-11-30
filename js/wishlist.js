@@ -36,21 +36,45 @@
   }
 
   /* ---------------- Wishlist ---------------- */
+  function getSavedWishlist() {
+    const saved = readStorage(KEYS.WISHLIST, []);
+    if (!Array.isArray(saved)) return [];
+    return saved.map(function (entry) {
+      if (typeof entry === "string" || typeof entry === "number") {
+        return { productId: String(entry), size: "50ml", addedAt: "" };
+      }
+      if (!entry || !entry.productId) return null;
+      return {
+        productId: String(entry.productId),
+        size: entry.size === "100ml" || entry.size === "100 ml" ? "100ml" : "50ml",
+        addedAt: entry.addedAt || ""
+      };
+    }).filter(Boolean);
+  }
+
   function getWishlist() {
-    const list = readStorage(KEYS.WISHLIST, []);
-    return Array.isArray(list) ? list : [];
+    return getSavedWishlist().map(function (entry) {
+      return entry.productId;
+    });
   }
 
   function isWishlisted(productId) {
-    return getWishlist().indexOf(productId) !== -1;
+    return getWishlist().indexOf(String(productId)) !== -1;
   }
 
-  function toggleWishlist(productId) {
-    const list = getWishlist();
-    const index = list.indexOf(productId);
+  function toggleWishlist(productId, size) {
+    const list = getSavedWishlist();
+    const normalizedId = String(productId);
+    const index = list.findIndex(function (entry) {
+      return entry.productId === normalizedId;
+    });
     let added = false;
     if (index === -1) {
-      list.push(productId);
+      list.push({
+        productId: normalizedId,
+        size: Number(size) === 100 || size === "100ml" ? "100ml" : "50ml",
+        addedAt: new Date().toISOString()
+      });
       added = true;
     } else {
       list.splice(index, 1);

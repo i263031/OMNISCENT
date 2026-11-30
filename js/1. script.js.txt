@@ -1175,27 +1175,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkoutWorkspace = document.getElementById('checkoutWorkspace');
 
     if (checkoutWorkspace) {
-        const SAMPLE_BAG_ITEMS = [
-            {
-                id: 1,
-                name: 'Signature Rose',
-                brand: 'Omniscent',
-                size: '50ml',
-                price: 28000,
-                img: 'product-signature-rose.png',
-                qty: 1
-            },
-            {
-                id: 2,
-                name: 'Bleu de Chanel',
-                brand: 'Chanel',
-                size: '50ml',
-                price: 24999,
-                img: 'product-bleu-chanel-hq.png',
-                qty: 1
-            }
-        ];
-
         const VOUCHER_CATALOG = {
             OMNI10: { type: 'percent', value: 10, label: '10% Off Fragrance Order' },
             ROSE2000: { type: 'fixed', value: 2000, label: 'Rs. 2,000 Off' },
@@ -1212,14 +1191,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "'": '&#39;'
         })[ch]);
 
-        // Load or seed bag items
-        let isPreviewBag = false;
-        let bagItems = readCartItems();
-        if (bagItems === null) {
-            bagItems = SAMPLE_BAG_ITEMS.map(item => ({ ...item }));
-            isPreviewBag = true;
-            writeCartItems(bagItems);
-        }
+        let bagItems = readCartItems() || [];
 
         const checkoutState = {
             currentStep: 1,
@@ -1249,8 +1221,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const summaryItemsList = document.getElementById('summaryItemsList');
         const summaryEmptyState = document.getElementById('summaryEmptyState');
-        const previewBagNotice = document.getElementById('previewBagNotice');
-        const restoreSampleBagBtn = document.getElementById('restoreSampleBagBtn');
         const summaryItemBadge = document.getElementById('summaryItemBadge');
         const summarySubtotalEl = document.getElementById('summarySubtotal');
         const summaryShippingEl = document.getElementById('summaryShipping');
@@ -1324,10 +1294,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render Order Summary Sidebar
         const renderOrderSummary = () => {
             const totals = computeTotals();
-
-            if (previewBagNotice) {
-                previewBagNotice.style.display = (isPreviewBag && bagItems.length > 0) ? 'flex' : 'none';
-            }
 
             if (summaryItemBadge) {
                 summaryItemBadge.textContent = `${totals.totalQty} Item${totals.totalQty === 1 ? '' : 's'}`;
@@ -1412,7 +1378,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const action = target.getAttribute('data-action');
                 if (Number.isNaN(idx) || !bagItems[idx]) return;
 
-                isPreviewBag = false;
                 if (action === 'inc') {
                     bagItems[idx].qty = Math.min(20, bagItems[idx].qty + 1);
                 } else if (action === 'dec') {
@@ -1425,18 +1390,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     bagItems.splice(idx, 1);
                 }
 
-                writeCartItems(bagItems);
-                renderOrderSummary();
-                if (checkoutState.currentStep === 3) {
-                    populateConfirmationReview();
-                }
-            });
-        }
-
-        if (restoreSampleBagBtn) {
-            restoreSampleBagBtn.addEventListener('click', () => {
-                bagItems = SAMPLE_BAG_ITEMS.map(item => ({ ...item }));
-                isPreviewBag = true;
                 writeCartItems(bagItems);
                 renderOrderSummary();
                 if (checkoutState.currentStep === 3) {

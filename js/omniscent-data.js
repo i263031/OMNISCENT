@@ -11,7 +11,7 @@
     ORDERS: 'omniscent_orders',
     ADDRESSES: 'omniscent_addresses',
     WISHLIST: 'omniscent_wishlist',
-    CART: 'omniscent_cart',
+    CART: 'omniscent_cart_items',
     INQUIRIES: 'omniscent_inquiries',
     NEWSLETTER: 'omniscent_newsletter'
   };
@@ -306,66 +306,173 @@
         return FRAGRANCES[i];
       }
     }
+    if (id === 'woody-amber') {
+      return {
+        id: 'woody-amber',
+        name: 'Woody Amber Extrait',
+        category: 'Unisex',
+        concentration: 'Extrait de Parfum',
+        price50: 26499,
+        price100: 42398,
+        image: '../images/bottle-woody-amber.svg',
+        alt: 'Woody Amber Extrait fragrance bottle',
+        notes: {
+          top: 'Kashmiri saffron, cardamom',
+          heart: 'Labdanum, rosewood, smoked tea',
+          base: 'Sandalwood, benzoin, oud'
+        },
+        inStock: true
+      };
+    }
+    if (global.OmniscentCatalog) {
+      var catalogProduct = global.OmniscentCatalog.getProductById(id);
+      if (catalogProduct) {
+        var catalogCategory = catalogProduct.category;
+        return {
+          id: catalogProduct.id,
+          name: catalogProduct.name,
+          brand: catalogProduct.brand,
+          category: catalogCategory.charAt(0).toUpperCase() + catalogCategory.slice(1),
+          concentration: catalogProduct.concentration,
+          price50: global.OmniscentCatalog.getPriceForSize(catalogProduct, 50),
+          price100: global.OmniscentCatalog.getPriceForSize(catalogProduct, 100),
+          image: catalogProduct.image,
+          alt: catalogProduct.name,
+          notes: {
+            top: catalogProduct.topNotes.join(', '),
+            heart: catalogProduct.heartNotes.join(', '),
+            base: catalogProduct.baseNotes.join(', ')
+          },
+          inStock: catalogProduct.stock > 0
+        };
+      }
+    }
     return null;
   }
 
   function getPriceForSize(product, size) {
     if (!product) return 0;
-    return size === '50ml' ? product.price50 : product.price100;
+    return parseInt(size, 10) === 50 ? product.price50 : product.price100;
+  }
+
+  function normalizeCartItem(item) {
+    if (!item || typeof item !== 'object') return null;
+    var productId = String(item.productId || item.id || '');
+    var product = findFragrance(productId);
+    var sizeMl = parseInt(item.size || item.ml, 10) || 50;
+    var qty = Math.max(1, Math.min(10, parseInt(item.qty || item.quantity, 10) || 1));
+    var image = item.img || item.image || (product && product.image) || '';
+    var name = item.name || (product && product.name) || 'Fragrance';
+    var brand = item.brand || (product && product.brand) || 'OMNISCENT';
+    var price = Number(item.price || item.unitPrice) || getPriceForSize(product, sizeMl);
+    return {
+      cartId: item.cartId || productId + '-' + sizeMl + 'ml',
+      productId: productId,
+      name: name,
+      brand: brand,
+      img: String(image).split('/').pop(),
+      size: sizeMl + 'ml',
+      price: price,
+      qty: qty
+    };
   }
 
   function getCart() {
-    return load(STORAGE_KEYS.CART, []);
+    var items = load(STORAGE_KEYS.CART, null);
+    var legacyItems = load('omniscent_cart', []);
+    if (!Array.isArray(items) || (!items.length && Array.isArray(legacyItems) && legacyItems.length)) {
+      items = Array.isArray(legacyItems) ? legacyItems : [];
+    }
+    var normalized = items.map(normalizeCartItem).filter(Boolean);
+    save(STORAGE_KEYS.CART, normalized);
+    try {
+      global.localStorage.removeItem('omniscent_cart');
+    } catch (err) {}
+    return normalized;
+  }
+
+  function saveCart(items) {
+    var normalized = (Array.isArray(items) ? items : []).map(normalizeCartItem).filter(Boolean);
+    save(STORAGE_KEYS.CART, normalized);
+    var count = normalized.reduce(function (total, item) {
+      return total + item.qty;
+    }, 0);
+    try {
+      global.localStorage.setItem('omniscent_cart_count', String(count));
+    } catch (err) {}
+    return normalized;
   }
 
   function addToCart(productId, size, qty) {
     var product = findFragrance(productId);
     if (!product) return false;
-    var cleanSize = size === '50ml' ? '50ml' : '100ml';
-    var addQty = Math.max(1, Number(qty) || 1);
+    var cleanSize = parseInt(size, 10) === 50 ? '50ml' : '100ml';
+    var addQty = Math.max(1, Math.min(10, Number(qty) || 1));
     var cart = getCart();
     var existing = null;
 
     for (var i = 0; i < cart.length; i++) {
-      if (cart[i].id === productId && cart[i].size === cleanSize) {
+      if (cart[i].productId === String(productId) && cart[i].size === cleanSize) {
         existing = cart[i];
         break;
       }
     }
 
     if (existing) {
-      existing.qty += addQty;
+      existing.qty = Math.min(10, existing.qty + addQty);
     } else {
       cart.push({
-        id: product.id,
+        productId: product.id,
         name: product.name,
+        brand: product.category,
         size: cleanSize,
         qty: addQty,
-        unitPrice: getPriceForSize(product, cleanSize),
-        image: product.image
+        price: getPriceForSize(product, cleanSize),
+        img: product.image
       });
     }
 
-    save(STORAGE_KEYS.CART, cart);
+    saveCart(cart);
     syncHeaderBadges();
     return true;
   }
 
   function getWishlist() {
-    var list = load(STORAGE_KEYS.WISHLIST, DEFAULT_WISHLIST);
+    var list = load(STORAGE_KEYS.WISHLIST, []);
     if (!Array.isArray(list)) return [];
-    return list;
+    return list.map(function (entry) {
+      if (typeof entry === 'string' || typeof entry === 'number') {
+        return { productId: String(entry), size: '50ml', addedAt: '' };
+      }
+      if (!entry || !entry.productId) return null;
+      return {
+        productId: String(entry.productId),
+        size: parseInt(entry.size, 10) === 100 ? '100ml' : '50ml',
+        addedAt: entry.addedAt || ''
+      };
+    }).filter(Boolean);
   }
 
   function saveWishlist(list) {
-    save(STORAGE_KEYS.WISHLIST, list);
+    var normalized = (Array.isArray(list) ? list : []).map(function (entry) {
+      if (typeof entry === 'string' || typeof entry === 'number') {
+        return { productId: String(entry), size: '50ml', addedAt: new Date().toISOString() };
+      }
+      if (!entry || !entry.productId) return null;
+      return {
+        productId: String(entry.productId),
+        size: parseInt(entry.size, 10) === 100 ? '100ml' : '50ml',
+        addedAt: entry.addedAt || new Date().toISOString()
+      };
+    }).filter(Boolean);
+    save(STORAGE_KEYS.WISHLIST, normalized);
     syncHeaderBadges();
   }
 
   function isWishlisted(productId) {
     var list = getWishlist();
     for (var i = 0; i < list.length; i++) {
-      if (list[i].productId === productId) return true;
+      if (list[i].productId === String(productId)) return true;
     }
     return false;
   }
@@ -374,7 +481,7 @@
     var list = getWishlist();
     var idx = -1;
     for (var i = 0; i < list.length; i++) {
-      if (list[i].productId === productId) {
+      if (list[i].productId === String(productId)) {
         idx = i;
         break;
       }
@@ -384,8 +491,8 @@
       list.splice(idx, 1);
     } else {
       list.unshift({
-        productId: productId,
-        size: size === '50ml' ? '50ml' : '100ml',
+        productId: String(productId),
+        size: parseInt(size, 10) === 100 ? '100ml' : '50ml',
         addedAt: new Date().toISOString()
       });
       added = true;
@@ -398,15 +505,15 @@
     var cart = getCart();
     var cartCount = 0;
     for (var i = 0; i < cart.length; i++) {
-      cartCount += Number(cart[i].qty) || 1;
+      cartCount += Number(cart[i].qty) || 0;
     }
     var wishlistCount = getWishlist().length;
 
-    var cartBadges = document.querySelectorAll('[data-cart-badge]');
+    var cartBadges = document.querySelectorAll('#cartBadge, #cartCountBadge, [data-cart-badge]');
     for (var c = 0; c < cartBadges.length; c++) {
       cartBadges[c].textContent = String(cartCount);
     }
-    var wishBadges = document.querySelectorAll('[data-wishlist-badge]');
+    var wishBadges = document.querySelectorAll('#wishBadge, [data-wishlist-badge]');
     for (var w = 0; w < wishBadges.length; w++) {
       wishBadges[w].textContent = String(wishlistCount);
     }
@@ -520,6 +627,7 @@
     findFragrance: findFragrance,
     getPriceForSize: getPriceForSize,
     getCart: getCart,
+    saveCart: saveCart,
     addToCart: addToCart,
     getWishlist: getWishlist,
     saveWishlist: saveWishlist,
