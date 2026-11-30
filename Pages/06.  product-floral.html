@@ -6,67 +6,63 @@
   <title>Signature Floral EDP — OMNISCENT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/atelier-pages.css" />
 </head>
 <body id="top">
   <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="page6-signature-floral.html" class="brand" aria-label="OMNISCENT Home">
-        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="roseGold" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F2C6B8" />
-              <stop offset="50%" stop-color="#CC6E68" />
-              <stop offset="100%" stop-color="#8A3F3A" />
-            </linearGradient>
-          </defs>
-          <path d="M24 5C26 9 30 10 28 14C26 16 21 15 21 12C21 9.5 23 7 24 5Z" fill="url(#roseGold)" opacity="0.85" />
-          <rect x="20" y="15" width="8" height="4" rx="1.2" fill="url(#roseGold)" />
-          <rect x="15" y="19" width="18" height="19" rx="7" stroke="url(#roseGold)" stroke-width="2" fill="rgba(204,110,104,0.12)" />
-          <path d="M29 33C33 35 37 39 40 41" stroke="url(#roseGold)" stroke-width="2" stroke-linecap="round" />
-          <circle cx="24" cy="28" r="3.2" fill="url(#roseGold)" opacity="0.7" />
-        </svg>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="../index.html" class="brand-logo brand" aria-label="Omniscent Homepage">
+        <img src="../images/logo.png" alt="Omniscent Emblem" class="brand-icon" />
         <span class="brand-name">OMNISCENT</span>
       </a>
-
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <div class="nav-dropdown">
-          <button class="nav-pill active" type="button" id="shopMenuBtn" aria-expanded="false" aria-haspopup="true">
-            Shop All <span class="chevron" aria-hidden="true">⌄</span>
-          </button>
-          <div class="dropdown-panel" id="shopDropdown" role="menu">
-            <a href="page6-signature-floral.html" role="menuitem" class="dropdown-item current">Signature Floral EDP</a>
-            <a href="page7-woody-amber.html" role="menuitem" class="dropdown-item">Woody Amber Extrait</a>
-            <a href="page8-fragrance-quiz.html" role="menuitem" class="dropdown-item">Fragrance Quiz / Finder</a>
-          </div>
-        </div>
-        <a href="page7-woody-amber.html" class="nav-link">Men</a>
-        <a href="page6-signature-floral.html" class="nav-link">Women</a>
-        <a href="page7-woody-amber.html" class="nav-link">Unisex</a>
-        <a href="page8-fragrance-quiz.html" class="nav-link">Scents Finder</a>
+      <nav class="nav-center" aria-label="Main Navigation">
+        <a href="../shop.html" class="nav-pill"><span>Shop All</span><span class="dropdown-arrow" aria-hidden="true">&#9662;</span></a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="men.html" class="nav-link">Men</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="women.html" class="nav-link">Women</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="unisex.html" class="nav-link">Unisex</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="08.  scent-finder.html" class="nav-link">Scent Finder</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="09.  gift-sets.html" class="nav-link">Gift Sets</a>
+        <span class="nav-divider" aria-hidden="true">|</span>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <span class="action-divider" aria-hidden="true"></span>
-        <button class="icon-btn" type="button" id="searchToggleBtn" aria-label="Search fragrances">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-          </svg>
+      <div class="nav-right">
+        <span class="nav-divider-light" aria-hidden="true">|</span>
+        <button class="nav-action-btn search-btn" type="button" id="searchToggleBtn" aria-label="Search Fragrances">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
-        <button class="icon-btn cart-btn" type="button" id="cartToggleBtn" aria-label="Open shopping bag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M6 8h12l-1 12H7L6 8Z" />
-            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-          </svg>
-          <span class="cart-badge" id="cartCountBadge">0</span>
+        <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"></path></svg>
+        </a>
+        <a href="account.html" class="nav-action-btn" aria-label="My Account">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        </a>
+        <button class="nav-action-btn cart-btn" type="button" id="cartToggleBtn" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-count" id="cartCountBadge">0</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-
-    <!-- Search Bar Drawer -->
+    <nav class="mobile-nav-drawer" id="mobileNav" aria-hidden="true" aria-label="Mobile Navigation">
+      <a href="../shop.html" class="mobile-nav-link">Shop All</a>
+      <a href="men.html" class="mobile-nav-link">Men</a>
+      <a href="women.html" class="mobile-nav-link">Women</a>
+      <a href="unisex.html" class="mobile-nav-link">Unisex</a>
+      <a href="06.  product-floral.html" class="mobile-nav-link">Signature Floral EDP</a>
+      <a href="07.  product-amber.html" class="mobile-nav-link">Woody Amber Extrait</a>
+      <a href="08.  scent-finder.html" class="mobile-nav-link">Scent Finder</a>
+      <a href="09.  gift-sets.html" class="mobile-nav-link">Gift Sets</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+    </nav>
     <div class="search-drawer" id="searchDrawer" hidden>
       <div class="container search-inner">
         <input type="search" id="searchInput" placeholder="Search floral, woody amber, notes, or classics..." aria-label="Search fragrances" />

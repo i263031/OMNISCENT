@@ -193,6 +193,30 @@
       });
     }
 
+    var navToggle = document.getElementById("navToggle");
+    var mobileNav = document.getElementById("mobileNav");
+    if (navToggle && mobileNav) {
+      function setMobileNavOpen(open) {
+        mobileNav.classList.toggle("open", open);
+        mobileNav.setAttribute("aria-hidden", String(!open));
+        navToggle.setAttribute("aria-expanded", String(open));
+      }
+      navToggle.addEventListener("click", function () {
+        setMobileNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
+      });
+      mobileNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setMobileNavOpen(false); });
+      });
+      document.addEventListener("click", function (event) {
+        if (!mobileNav.contains(event.target) && !navToggle.contains(event.target)) {
+          setMobileNavOpen(false);
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMobileNavOpen(false);
+      });
+    }
+
     var searchButton = document.getElementById("searchToggleBtn");
     var searchDrawer = document.getElementById("searchDrawer");
     var searchInput = document.getElementById("searchInput");
