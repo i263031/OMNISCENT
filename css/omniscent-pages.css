@@ -405,18 +405,21 @@ textarea {
 }
 
 .avatar-circle {
-  width: 58px;
-  height: 58px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   background: var(--surface-pill);
   color: var(--accent-rose-hover);
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.1rem;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-strong);
+  flex-shrink: 0;
 }
 
 .tab-list {
