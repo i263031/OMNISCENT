@@ -2786,6 +2786,7 @@ input {
     }
 }
 
+<<<<<<< Updated upstream
 @media (max-width: 1200px) {
     .nav-center {
         gap: 0.65rem;
@@ -2796,6 +2797,9 @@ input {
 }
 
 @media (max-width: 640px) {
+=======
+@media (max-width: 1335px) {
+>>>>>>> Stashed changes
     .nav-container {
         grid-template-columns: 1fr auto;
         padding: 0.5rem 1.5rem;
