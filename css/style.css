@@ -229,7 +229,7 @@ input {
 
 .nav-container {
     width: 100%;
-    max-width: 1360px;
+    max-width: 1560px;
     height: 100%;
     margin: 0 auto;
     padding: 0.65rem 2.5rem;
@@ -451,7 +451,7 @@ input {
 }
 
 .nav-toggle {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 5px;
     width: 26px;
@@ -2786,22 +2786,9 @@ input {
     }
 }
 
-<<<<<<< Updated upstream
-@media (max-width: 1200px) {
-    .nav-center {
-        gap: 0.65rem;
-    }
-    .nav-link, .nav-pill {
-        font-size: 0.85rem;
-    }
-}
-
-@media (max-width: 640px) {
-=======
-@media (max-width: 1335px) {
->>>>>>> Stashed changes
+@media (max-width: 1450px) {
     .nav-container {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) max-content;
         padding: 0.5rem 1.5rem;
     }
 
@@ -2811,6 +2798,45 @@ input {
 
     .nav-toggle {
         display: flex;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-container {
+        padding: 0.55rem 1rem;
+        column-gap: 0.5rem;
+    }
+
+    .nav-right {
+        gap: 0.35rem;
+    }
+
+    .brand-logo {
+        gap: 0.5rem;
+    }
+
+    .brand-name {
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-right > a[aria-label="Wishlist"],
+    .nav-right > a[aria-label="My Account"] {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-right > .search-btn,
+    .nav-divider-light {
+        display: none;
+    }
+
+    .brand-name {
+        font-size: 0.95rem;
+        letter-spacing: 0.1em;
     }
 }
 
@@ -5335,6 +5361,8 @@ input {
     .thankyou-meta-grid {
         grid-template-columns: 1fr;
     }
+}
+
 }
 
 @media print {
